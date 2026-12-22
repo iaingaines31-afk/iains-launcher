@@ -2347,14 +2347,13 @@ function loadScriptOnce(src) {
   if (loadedScripts.has(src)) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const el = document.createElement('script');
-    // packages.js is redirected to the R2 host, which serves only requests with our Origin or Referer. A plain script
-    // sends no Origin, and school filters on Chromebooks strip the Referer (Dec 2026), so ask with CORS: the browser
-    // then sends our Origin, and the host allows it by CORS.
-    el.crossOrigin = 'anonymous';
+    // This launcher serves the runtime from the same GitHub Pages origin, so no cross-origin
+    // mode is required. Keeping it as a normal same-origin script avoids an unnecessary CORS dependency.
     el.src = src;
+    console.info('[regta3] loading script:', src);
     el.async = false;
     el.onload = () => { loadedScripts.add(src); resolve(); };
-    el.onerror = () => reject(new Error('Failed to load ' + src));
+    el.onerror = () => reject(new Error('Failed to load script: ' + src + '. Check that this exact file is published on GitHub Pages.'));
     document.body.appendChild(el);
   });
 }
@@ -2441,6 +2440,9 @@ async function bootGame() {
     // unversioned, so a loader edit never re-downloads them.
     setStatus('Loading engine…', 5);
     await loadScriptOnce(vq(sitePath('/gta3sky/packages.js')));
+    if (!window.DATA_PACKAGE || window.DATA_PACKAGE.remote_package_size !== 116440535) {
+      throw new Error('packages.js loaded, but window.DATA_PACKAGE is missing or does not match the expected package.');
+    }
     if (!window.GTA3RuntimeArchive || typeof window.GTA3RuntimeArchive.install !== 'function') {
       throw new Error('Runtime archive helper is missing. Reload this page and try again.');
     }
