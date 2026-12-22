@@ -1,0 +1,107 @@
+name: Publish GTA III runtime
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_public_distribution:
+        description: "I confirm I have permission to publicly redistribute the game-data files in this ZIP."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-gta3-runtime
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_public_distribution }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out launcher
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download the ZIP from this GitHub Release
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/gta3-runtime/gta3-data.data.zip" \
+            --output runtime.zip
+          ls -lh runtime.zip
+
+      - name: Extract and validate the seven runtime files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import shutil
+
+          archive = Path("runtime.zip")
+          expected_chunks = [f"gta3-data.data.{i:02d}" for i in range(6)]
+          expected = set(expected_chunks + ["re3.wasm"])
+          package_size = 116_440_535
+          max_file_size = 100 * 1024 * 1024
+
+          with ZipFile(archive) as zf:
+              by_name = {}
+              for info in zf.infolist():
+                  if info.is_dir():
+                      continue
+                  name = PurePosixPath(info.filename.replace("\\", "/")).name.lower()
+                  if name in expected:
+                      by_name[name] = info
+
+              missing = sorted(expected - set(by_name))
+              if missing:
+                  raise SystemExit("ZIP is missing: " + ", ".join(missing))
+
+              total = 0
+              for name in expected_chunks:
+                  info = by_name[name]
+                  if info.file_size >= max_file_size:
+                      raise SystemExit(f"{name} is 100 MiB or larger and cannot be stored as a normal Git file.")
+                  destination = Path("gta3sky") / name
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with zf.open(info) as source, destination.open("wb") as target:
+                      shutil.copyfileobj(source, target)
+                  actual = destination.stat().st_size
+                  if actual != info.file_size:
+                      raise SystemExit(f"Size mismatch while extracting {name}.")
+                  total += actual
+                  print(f"{destination}: {actual:,} bytes")
+
+              if total != package_size:
+                  raise SystemExit(
+                      f"The six chunks total {total:,} bytes; expected {package_size:,}. "
+                      "The uploaded ZIP may be incomplete or from a different runtime build."
+                  )
+
+              wasm = by_name["re3.wasm"]
+              if wasm.file_size == 0 or wasm.file_size >= max_file_size:
+                  raise SystemExit("re3.wasm has an invalid or unsupported size.")
+              wasm_destination = Path("games/gta3/re3.wasm")
+              wasm_destination.parent.mkdir(parents=True, exist_ok=True)
+              with zf.open(wasm) as source, wasm_destination.open("wb") as target:
+                  shutil.copyfileobj(source, target)
+              if wasm_destination.stat().st_size != wasm.file_size:
+                  raise SystemExit("Size mismatch while extracting re3.wasm.")
+              print(f"{wasm_destination}: {wasm_destination.stat().st_size:,} bytes")
+
+          archive.unlink()
+          PY
+
+      - name: Commit files for GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gta3sky/gta3-data.data.00 gta3sky/gta3-data.data.01 gta3sky/gta3-data.data.02 gta3sky/gta3-data.data.03 gta3sky/gta3-data.data.04 gta3sky/gta3-data.data.05 games/gta3/re3.wasm
+          if git diff --cached --quiet; then
+            echo "Runtime files are already up to date."
+            exit 0
+          fi
+          git commit -m "Publish GTA III runtime files for GitHub Pages"
+          git push origin HEAD:main
