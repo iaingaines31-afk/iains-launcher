@@ -6,9 +6,10 @@ const DEFAULTS_RESET_VERSION = 91;
 const ASSET_CACHE_NAME = 'gta3-assets';
 const PRELOAD_CONCURRENCY = 16;
 const ASSET_PREFIX = 'gta3-assets/local';
-const DEPLOYMENT_PREFIX = "";
+const DEPLOYMENT_PREFIX = '/iains-launcher';
+const sitePath = (path) => DEPLOYMENT_PREFIX + path;
 /* Assets live in public/gta3-assets/local — served from the site root. */
-const ASSET_BASE = DEPLOYMENT_PREFIX.length > 0 ? DEPLOYMENT_PREFIX + ASSET_PREFIX + "/" : new URL(`/${ASSET_PREFIX}/`, window.location.origin).href;
+const ASSET_BASE = new URL(sitePath('/' + ASSET_PREFIX + '/'), window.location.origin).href;
 const ASSET_BASES_WORKING = [ASSET_BASE];
 /* IDBFS mount for save slots (name = mount point for Emscripten IDBFS). */
 const USERFILES_MOUNT = `/${ASSET_PREFIX}/userfiles`;
@@ -31,8 +32,8 @@ const vq = (url) => {
 const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const isTouch = isMobile && (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
-const RE3_WASM_URL = vq('/games/gta3/re3.wasm');
-const PRELOAD_URL = vq('/games/gta3/preload_files.list');
+const RE3_WASM_URL = vq(sitePath('/games/gta3/re3.wasm'));
+const PRELOAD_URL = vq(sitePath('/games/gta3/preload_files.list'));
 
 /* Every audio stem on disk is exclusively .mp3 OR .wav (never both).
  * Requesting the wrong extension floods the console with 404s. */
@@ -693,7 +694,7 @@ async function loadPreloadList() {
  * resolve to https://wasmarcade.com/gta3sky/x when the document is at /gta3,
  * so entries written by earlier builds are still hits. Making it absolute
  * costs existing players nothing. */
-const CHUNKS_DIR = '/gta3sky/';
+const CHUNKS_DIR = sitePath('/gta3sky/');
 /* The package size is in the cache name because chunks are namespaced by it.
  * A rebuilt package with the SAME size still needs a fresh cache: bump
  * BUILD_VERSION above (which changes this loader, its stamp and the manifest
@@ -1623,7 +1624,7 @@ let startupWarmStarted = false;
 function warmStartupAssets() {
   if (startupWarmStarted) return;
   startupWarmStarted = true;
-  fetch(vq('/games/gta3/warm.json'))
+  fetch(vq(sitePath('/games/gta3/warm.json')))
     .then((r) => (r.ok ? r.json() : []))
     .then(async (urls) => {
       let next = 0;
@@ -2439,12 +2440,12 @@ async function bootGame() {
     // (and its offsets) after a package rebuild. The chunks themselves stay
     // unversioned, so a loader edit never re-downloads them.
     setStatus('Loading engine…', 5);
-    await loadScriptOnce(vq('/gta3sky/packages.js'));
+    await loadScriptOnce(vq(sitePath('/gta3sky/packages.js')));
     if (!window.GTA3RuntimeArchive || typeof window.GTA3RuntimeArchive.install !== 'function') {
       throw new Error('Runtime archive helper is missing. Reload this page and try again.');
     }
     await window.GTA3RuntimeArchive.install();
-    await loadScriptOnce(vq('/games/gta3/index.js'));
+    await loadScriptOnce(vq(sitePath('/games/gta3/index.js')));
 
     setStatus('Loading WebAssembly engine...', 20);
     if (typeof createRe3Module !== 'function') {
