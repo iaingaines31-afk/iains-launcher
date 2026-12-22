@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>GTA III | Iain's Launcher</title>
-<link rel="stylesheet" href="../launcher.css?v=20261222-232150">
+<meta name="theme-color" content="#e7e3d9">
+<title>Grand Theft Auto III | Iain's Game Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../launcher.css?v=20261222-editorial">
 <style>
 .player-main{padding:26px 0 38px}
 .player-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 16px}
@@ -48,18 +51,46 @@ html:fullscreen .player-heading,html:fullscreen .player-foot{display:none}
 html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0}
 @media(max-width:700px){.player-heading{align-items:start;flex-direction:column}.player-frame{min-height:220px}.start-container{flex-direction:column;gap:10px;text-align:center;background:linear-gradient(#080b16d9,#080b16f2),url('cover.png') center/cover}.start-cover{width:110px;max-height:28%}.start-copy h2{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.start-container,.intro-container{transition:none}}
+/* Editorial player skin */
+.player-main{padding:30px 0 42px}
+.player-heading h1{font:800 clamp(42px,7vw,74px)/.88 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+.player-heading h1 span{color:var(--red)}
+.player-heading p{font:500 10px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.player-frame{border:2px solid var(--ink);border-radius:0;box-shadow:8px 8px 0 var(--red)}
+#game-surface{background:#111}
+#canvas{background:#111}
+.start-container{background:linear-gradient(90deg,rgba(16,17,14,.96) 0%,rgba(16,17,14,.88) 51%,rgba(16,17,14,.28) 100%),url('cover.png') center/cover no-repeat}
+.start-copy .eyebrow{color:var(--acid);font:600 10px var(--mono);letter-spacing:.13em}
+.start-copy h2{font:800 clamp(43px,7vw,80px)/.8 var(--display);letter-spacing:-.025em;text-transform:uppercase;color:#f3efe5}
+.start-copy p{color:#d5d1c5;font-size:14px}
+.start-cover{border:2px solid #e7e3d9;border-radius:0;box-shadow:7px 7px 0 var(--red)}
+.player-button{border:1px solid #e7e3d9;border-radius:0;background:transparent;color:#f4f0e7;padding:11px 15px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.player-button.primary{background:var(--red);border-color:var(--red);color:white;font:700 13px var(--display);letter-spacing:.08em;padding:13px 20px}
+.player-button:hover{filter:brightness(1.13)}
+.hud-title{color:#e7e3d9;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.intro-container{background:#171814f2}
+.loading-panel{background:#e7e3d9;border:1px solid #171a16;border-radius:0;box-shadow:8px 8px 0 var(--red)}
+.loading-panel h2{font:800 38px/.9 var(--display);text-transform:uppercase}
+.loading-panel #status{font:500 11px var(--mono);color:#514f47}
+#spinner{height:8px;background:#c3beb2;border-radius:0}
+.progress-bar-fill{background:var(--red)}
+#tap-hint{border-radius:0;background:var(--acid);color:#171a16;font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.player-foot{font:500 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.player-foot b{color:var(--ink)}
+.player-foot a{color:var(--red)}
+@media(max-width:700px){.start-container{background:linear-gradient(rgba(16,17,14,.88),rgba(16,17,14,.96)),url('cover.png') center/cover}.player-frame{box-shadow:5px 5px 0 var(--red)}}
 </style>
-<script>window.__gameAssetVersion = '20261222-232150';</script>
-<script src="../loader-ui.js?v=20261222-232150" defer></script>
-<script src="runtime-archive.js?v=20261222-232150" defer></script>
-<script src="gamepad-emulator.js?v=20261222-232150" defer></script>
-<script src="game.js?v=20261222-232150" defer></script>
+<script>window.__gameAssetVersion = '20261222-editorial';</script>
+<script src="../loader-ui.js?v=20261222-editorial" defer></script>
+<script src="runtime-archive.js?v=20261222-editorial" defer></script>
+<script src="gamepad-emulator.js?v=20261222-editorial" defer></script>
+<script src="game.js?v=20261222-editorial" defer></script>
 </head>
 <body>
 <header class="shell topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">IL</span> IAIN'S GAME SHELF</div>
   <div style="display:flex;align-items:center;gap:12px">
-    <a class="back" href="../../index.html">← Game library</a>
+    <a class="back" href="../../index.html">← ALL GAMES</a>
     <div id="game-hud-bar" hidden>
       <span class="hud-title">GTA III</span>
       <button class="player-button" id="hud-fullscreen-btn" type="button">Fullscreen</button>
@@ -69,7 +100,7 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
 </header>
 <main class="shell player-main">
   <div class="player-heading">
-    <div><p class="eyebrow">WINDOWS PC · BROWSER GAME</p><h1>Grand Theft Auto III<span>.</span></h1><p>Fan-made browser launcher. Use Play to start, then Fullscreen for the game.</p></div>
+    <div><p class="eyebrow">GAME FILE <span>/</span> 001 · LIBERTY CITY</p><h1>GRAND THEFT AUTO III<span>.</span></h1><p>2001 · OPEN WORLD · ACTION</p></div>
   </div>
   <section class="player-frame" aria-label="GTA III game player">
     <div id="game-surface">
@@ -77,9 +108,9 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
       <section class="start-container start-overlay">
         <img class="start-cover" src="cover.png" alt="GTA III cover artwork">
         <div class="start-copy">
-          <p class="eyebrow">READY TO PLAY</p>
-          <h2>Grand Theft Auto III</h2>
-          <p>Choose a local runtime ZIP made from GTA III files you are authorized to use. The game data stays in your browser.</p>
+          <p class="eyebrow">NOW LOADING <span>/</span> LIBERTY CITY</p>
+          <h2>THE CITY<br>DOES NOT WAIT.</h2>
+          <p>A quiet arrival. A loud reputation. Get back to the streets.</p>
           <button class="player-button primary" id="play-button" type="button">Play GTA III</button>
         </div>
       </section>
@@ -96,10 +127,10 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
     </div>
   </section>
   <div class="player-foot">
-    <span>Controls: WASD / keyboard and mouse. Fullscreen is available after the game starts.</span>
-    <span>Browser storage is used for runtime cache and saves.</span>
+    <span>MOVE <b>W A S D</b> &nbsp; / &nbsp; LOOK <b>MOUSE</b></span>
+    <span>RUNTIME & SAVES STAY IN THIS BROWSER.</span>
   </div>
-  <p class="player-foot" style="display:block;margin-top:25px">Fan-made and unofficial. Browser runtime adapted from <a href="https://wasmarcade.com/" target="_blank" rel="noopener">WASM Arcade</a> with permission; credit is given to WASM Arcade and we will remove its material upon request. Grand Theft Auto III and related game content remain the property of their respective rights holders. This project is not affiliated with or endorsed by Rockstar Games.</p>
+  <p class="player-foot" style="display:block;margin-top:25px">UNOFFICIAL FAN PROJECT. BROWSER RUNTIME ADAPTED FROM <a href="https://wasmarcade.com/" target="_blank" rel="noopener">WASM Arcade</a> with permission. CREDIT GOES TO WASM ARCADE; ITS MATERIAL WILL BE REMOVED IF REQUESTED. Grand Theft Auto III and related game content remain the property of their respective rights holders. NOT AFFILIATED WITH OR ENDORSED BY ROCKSTAR GAMES.</p>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
