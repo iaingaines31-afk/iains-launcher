@@ -63,5 +63,7 @@ jobs:
             echo "Chromium VM files are already up to date."
           else
             git commit -m "Build self-hosted Chromium VM"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
