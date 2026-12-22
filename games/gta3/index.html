@@ -79,8 +79,9 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
         <div class="start-copy">
           <p class="eyebrow">READY TO PLAY</p>
           <h2>Grand Theft Auto III</h2>
-          <p>The first launch downloads and prepares the browser runtime. Later launches can use the browser's saved cache.</p>
-          <button class="player-button primary" id="play-button" type="button">Play GTA III</button>
+          <p>Choose a local runtime ZIP made from GTA III files you are authorized to use. The game data stays in your browser.</p>
+          <button class="player-button primary" id="play-button" type="button" disabled>Checking browser cache…</button>
+          <input id="runtime-zip-input" type="file" accept=".zip,application/zip" hidden>
         </div>
       </section>
       <section class="intro-container" hidden>
@@ -102,20 +103,47 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
   <p class="player-foot" style="display:block;margin-top:25px">Fan-made and unofficial. Browser runtime adapted from <a href="https://wasmarcade.com/" target="_blank" rel="noopener">WASM Arcade</a> with permission; credit is given to WASM Arcade and we will remove its material upon request. Grand Theft Auto III and related game content remain the property of their respective rights holders. This project is not affiliated with or endorsed by Rockstar Games.</p>
 </main>
 <script>
-document.getElementById('play-button').addEventListener('click', () => {
-  if (typeof window.__startGTA3 === 'function') {
-    window.__startGTA3();
-  } else {
-    const status = document.getElementById('status');
-    const intro = document.querySelector('.intro-container');
-    if (intro) intro.hidden = false;
-    if (status) status.textContent = 'The game loader did not start. Reload the page and try again.';
+(() => {
+  const button = document.getElementById('play-button');
+  const picker = document.getElementById('runtime-zip-input');
+  let cached = false;
+
+  function startGame() {
+    if (typeof window.__startGTA3 === 'function') {
+      window.__startGTA3();
+      return;
+    }
+    button.disabled = false;
+    button.textContent = 'Reload and try again';
+    button.title = 'The game loader did not start. Reload the page.';
   }
-});
-document.addEventListener('fullscreenchange', () => {
-  const button = document.getElementById('hud-fullscreen-btn');
-  if (button) button.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
-});
+
+  button.addEventListener('click', () => {
+    if (cached) startGame();
+    else picker.click();
+  });
+
+  picker.addEventListener('change', () => {
+    const file = picker.files && picker.files[0];
+    if (!file) return;
+    window.GTA3RuntimeArchive.setSelectedFile(file);
+    startGame();
+  });
+
+  window.GTA3RuntimeArchive.hasCachedPackage().then((found) => {
+    cached = found;
+    button.disabled = false;
+    button.textContent = found ? 'Play GTA III' : 'Choose local runtime ZIP & Play';
+  }).catch(() => {
+    button.disabled = false;
+    button.textContent = 'Choose local runtime ZIP & Play';
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    const full = document.getElementById('hud-fullscreen-btn');
+    if (full) full.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
+  });
+})();
 </script>
 </body>
 </html>
