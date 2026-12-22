@@ -1,17 +1,20 @@
 name: GTA III GitHub Pages play test
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gta3-pages-playtest.yml"
+      - "games/gta3/**"
+      - "gta3sky/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   browser-play-test:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -24,7 +27,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Check the published files and launch GTA III (10-minute limit)
-        timeout-minutes: 12
+        timeout-minutes: 18
         run: |
           node <<'NODE'
           const { chromium } = require('playwright');
@@ -63,6 +66,7 @@ jobs:
               ]
             });
             const page = await browser.newPage();
+          const api = page.context().request;
             const errors = [];
             page.on('pageerror', error => errors.push('pageerror: ' + error.message));
             page.on('requestfailed', request => {
@@ -77,14 +81,30 @@ jobs:
             });
 
             try {
-              console.log('1) Checking GitHub Pages asset URLs…');
-              for (const path of REQUIRED) {
-                const response = await page.request.head(BASE + path, { timeout: 60000 });
-                if (!response.ok()) {
-                  throw new Error('GitHub Pages returned HTTP ' + response.status() + ' for ' + path);
+              console.log('1) Waiting for the latest GitHub Pages files…');
+              let ready = false;
+              let lastMissing = [];
+              for (let attempt = 1; attempt <= 30; attempt++) {
+                lastMissing = [];
+                for (const path of REQUIRED) {
+                  const response = await api.head(BASE + path, { timeout: 60000 });
+                  if (!response.ok()) lastMissing.push(path + ' (HTTP ' + response.status() + ')');
                 }
+                if (!lastMissing.length) {
+                  ready = true;
+                  break;
+                }
+                console.log('  Attempt ' + attempt + ': waiting for ' + lastMissing.join(', '));
+                await new Promise(resolve => setTimeout(resolve, 10000));
+              }
+              if (!ready) {
+                throw new Error('GitHub Pages did not publish all required files: ' + lastMissing.join(', '));
+              }
+
+              for (const path of REQUIRED) {
+                const response = await api.head(BASE + path, { timeout: 60000 });
                 const length = Number(response.headers()['content-length'] || 0);
-                if (path.includes('gta3-data.data.') ) {
+                if (path.includes('gta3-data.data.')) {
                   const expected = CHUNKS.find(([name]) => path.endsWith(name))[1];
                   if (length && length !== expected) {
                     throw new Error(path + ' has Content-Length ' + length + '; expected ' + expected);
