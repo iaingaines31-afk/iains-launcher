@@ -80,8 +80,7 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
           <p class="eyebrow">READY TO PLAY</p>
           <h2>Grand Theft Auto III</h2>
           <p>Choose a local runtime ZIP made from GTA III files you are authorized to use. The game data stays in your browser.</p>
-          <button class="player-button primary" id="play-button" type="button" disabled>Checking browser cache…</button>
-          <input id="runtime-zip-input" type="file" accept=".zip,application/zip" hidden>
+          <button class="player-button primary" id="play-button" type="button">Play GTA III</button>
         </div>
       </section>
       <section class="intro-container" hidden>
@@ -104,47 +103,22 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
 </main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-(() => {
   const button = document.getElementById('play-button');
-  const picker = document.getElementById('runtime-zip-input');
-  let cached = false;
-
-  function startGame() {
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    button.textContent = 'Starting…';
     if (typeof window.__startGTA3 === 'function') {
       window.__startGTA3();
-      return;
+    } else {
+      button.disabled = false;
+      button.textContent = 'Reload and try again';
+      button.title = 'The game loader did not start. Reload this page.';
     }
-    button.disabled = false;
-    button.textContent = 'Reload and try again';
-    button.title = 'The game loader did not start. Reload the page.';
-  }
-
-  button.addEventListener('click', () => {
-    if (cached) startGame();
-    else picker.click();
   });
-
-  picker.addEventListener('change', () => {
-    const file = picker.files && picker.files[0];
-    if (!file) return;
-    window.GTA3RuntimeArchive.setSelectedFile(file);
-    startGame();
-  });
-
-  window.GTA3RuntimeArchive.hasCachedPackage().then((found) => {
-    cached = found;
-    button.disabled = false;
-    button.textContent = found ? 'Play GTA III' : 'Choose local runtime ZIP & Play';
-  }).catch(() => {
-    button.disabled = false;
-    button.textContent = 'Choose local runtime ZIP & Play';
-  });
-
   document.addEventListener('fullscreenchange', () => {
     const full = document.getElementById('hud-fullscreen-btn');
     if (full) full.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
   });
-})();
 });
 </script>
 </body>
