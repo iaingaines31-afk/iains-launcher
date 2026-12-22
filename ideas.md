@@ -17,5 +17,10 @@
 ## Reference
 The supplied `nikehub350 (2) (1).html` file is a visual reference for the star background, search bar, and button concept only. Do not reuse its source code in the launcher. Build an original interface and use game artwork that we have permission to use.
 
+## Excluded features
+- Start with an empty game library. Do not import or include any of the old NikeHub games.
+- No developer console, console password, cheat menu, or other console-related features from NikeHub.
+- Only add new games that Iain chooses.
+
 ## Status
 Ideas only — no launcher implementation yet.
