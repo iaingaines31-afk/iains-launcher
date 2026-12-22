@@ -10,32 +10,28 @@
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<header class="shell topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div><a class="back" href="../../">← Game library</a></header>
+<header class="shell topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div><a class="back" href="../../index.html">← Game library</a></header>
 <main class="shell setup-main">
-  <p class="eyebrow">LOCAL GAME</p>
+  <p class="eyebrow">BROWSER GAME</p>
   <h1>GTA III<span>.</span></h1>
   <section class="setup-card">
-    <p class="status" id="runtime-status" role="status"><span class="status-dot"></span><span id="status-message">Checking for the local runtime…</span></p>
+    <p class="status" id="runtime-status" role="status"><span class="status-dot"></span><span id="status-message">Checking browser and game runtime…</span></p>
     <div id="setup-instructions">
-      <h2>First-time setup</h2>
-      <p class="muted">Build the browser runtime from your GTA3-WASM source ZIP. Your original game files stay on your own device.</p>
-      <ol>
-        <li>Install Python, CMake, and the Emscripten SDK. Activate the SDK in your terminal.</li>
-        <li>Run this command from the downloaded launcher folder (replace the ZIP path with yours):<pre class="command">python games/gta3/setup.py "path/to/GTA3-WASM-main.zip"</pre></li>
-        <li>Start the local launcher:<pre class="command">python serve.py</pre></li>
-        <li>Open <a class="back" href="http://127.0.0.1:8080/games/gta3/">127.0.0.1:8080/games/gta3/</a> and choose Play.</li>
-      </ol>
-      <p class="muted">Once the engine starts, choose your legally owned GTA III installation folder using the browser's file picker.</p>
+      <h2 id="unavailable-heading">Game unavailable</h2>
+      <p class="muted" id="unavailable-detail">This game needs a WebAssembly runtime hosted on the website.</p>
+      <p class="muted">You do not need to install Python, Linux, or a desktop launcher on your Chromebook.</p>
     </div>
     <div id="ready-instructions" hidden>
-      <h2>Ready to launch</h2>
-      <p class="muted">Choose Play, select your own GTA III folder, and start the engine. Game data is imported by the browser on your device.</p>
+      <h2>Ready to play</h2>
+      <p class="muted">Click Play GTA III, then choose the folder containing your own compatible GTA III PC game files when prompted. Those files stay in your browser.</p>
+      <p class="muted">Use Chrome with hardware acceleration and enough free device storage. The first import may take a little while.</p>
     </div>
     <div class="actions">
       <a class="action" id="play" href="runtime/web/index.html" hidden>Play GTA III</a>
       <button class="action" id="recheck" type="button">Check again</button>
-      <a class="back" href="README.md">Setup guide</a>
+      <a class="back" href="../../index.html">Back to games</a>
     </div>
+    <noscript><p>Enable JavaScript to check and launch the game.</p></noscript>
   </section>
 </main>
 </body>
