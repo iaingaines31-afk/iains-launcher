@@ -119,3 +119,29 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
 @media(max-width:760px){.shell{width:calc(100% - 32px)}.topbar{height:66px;gap:23px}.welcome{padding:35px 0 27px}.player-heading{align-items:start;flex-direction:column}.player-frame{min-height:220px}.start-container{flex-direction:column;gap:10px;text-align:center;background:linear-gradient(#090c12dc,#090c12f2),url('cover.png') center/cover}.start-cover{width:110px;max-height:28%}.start-copy h2{font-size:31px}.start-copy p{margin:8px auto}}
 @media(max-width:560px){.topbar{height:62px;gap:16px}.brand-name{font-size:13px}.main-nav{gap:14px}.main-nav a{font-size:9px}.topbar-status{font-size:8px;gap:6px}.welcome{align-items:center}.welcome h1{font-size:35px}.welcome-copy{font-size:12px}.library-toolbar{align-items:stretch;flex-direction:column;gap:12px}.search-box{width:100%}.library-subtitle{display:none}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}.site-footer{flex-wrap:wrap;line-height:1.5}.player-main{padding-top:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Xbox-inspired game details overlay */
+.game-tile{cursor:pointer}
+.tile-art{aspect-ratio:4/3;background:#050705}
+.tile-art img{object-fit:contain;background:#050705}
+.game-dialog{position:fixed;inset:0;width:min(900px,calc(100% - 32px));max-width:none;max-height:min(650px,calc(100% - 32px));padding:0;overflow:visible;border:1px solid #3d4934;border-radius:10px;background:#11160f;color:var(--text);box-shadow:0 28px 100px #000c}
+.game-dialog::backdrop{background:#030503d9;backdrop-filter:blur(7px)}
+.dialog-layout{display:grid;grid-template-columns:minmax(220px,42%) 1fr;min-height:480px}
+.dialog-cover-wrap{display:flex;align-items:center;justify-content:center;padding:25px;background:#080b08;border-radius:10px 0 0 10px}
+.dialog-cover{display:block;width:100%;max-height:430px;object-fit:contain;box-shadow:0 16px 40px #000b}
+.dialog-details{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,5vw,54px)}
+.dialog-close{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border:1px solid #ffffff30;border-radius:50%;background:#1c2419;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.dialog-platform{display:flex;align-items:center;gap:9px;margin:0 0 34px;color:#b9c6b2;font:800 11px var(--mono);letter-spacing:.12em}
+.xbox-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#107c10;color:white;font:bold 16px Arial}
+.dialog-kicker{margin:0 0 9px;color:#8f9c88;font:700 10px var(--mono);letter-spacing:.16em}
+.dialog-details h2{margin:0;color:#fff;font-size:clamp(27px,4vw,42px);font-weight:850;line-height:1.04;letter-spacing:-.045em}
+.dialog-subtitle{margin:10px 0 25px;color:#aab3a5;font-size:14px}
+.dialog-meta{display:flex;flex-direction:column;gap:4px;margin:0 0 15px}
+.dialog-meta span{color:#899486;font:700 9px var(--mono);letter-spacing:.12em}
+.dialog-meta strong{color:#edf2e9;font-size:13px;font-weight:650}
+.dialog-play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;margin-top:20px;border:0;border-radius:4px;background:#107c10;color:white;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:.13em;transition:background .15s,transform .15s}
+.dialog-play:hover{background:#16a316;transform:translateY(-1px)}
+.play-triangle{font-size:14px}
+.dialog-note{margin:10px 0 0;color:#82907d;font:10px var(--mono)}
+@media(max-width:620px){.dialog-layout{grid-template-columns:1fr;min-height:0}.dialog-cover-wrap{padding:20px 20px 8px;border-radius:10px 10px 0 0}.dialog-cover{width:auto;height:190px;max-width:100%}.dialog-details{padding:18px 22px 24px}.dialog-platform{margin-bottom:15px}.dialog-subtitle{margin:7px 0 15px}.dialog-meta{margin-bottom:9px}.dialog-play{margin-top:12px}.game-dialog{max-height:calc(100% - 24px);overflow-y:auto}}
