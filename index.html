@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iain's Launcher</title>
+<link rel="stylesheet" href="games/launcher.css">
+<script src="games/launcher.js" defer></script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="shell topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div>
+  <span class="toplink">Game library</span>
+</header>
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <h1>Game library<span>.</span></h1>
+    <p class="muted">Choose a game to play.</p>
+  </section>
+  <section class="library" aria-label="Games">
+    <div class="library-toolbar">
+      <h2>All games <span class="count" id="games-count" aria-live="polite">1</span></h2>
+      <label class="search-box">
+        <span aria-hidden="true" class="search-icon"></span>
+        <input type="search" id="search" aria-label="Search games" placeholder="Search games...">
+      </label>
+    </div>
+    <div class="game-grid" id="game-grid">
+      <a class="game-tile" data-name="Grand Theft Auto III GTA 3 GTA3" href="games/gta3/">
+        <img src="games/gta3/cover.png" alt="" width="480" height="300">
+        <div class="tile-info">
+          <div><strong>GTA III</strong><small>Local game import</small></div>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+    <p class="empty" id="empty" hidden>No games match your search.</p>
+  </section>
+</main>
+</body>
+</html>

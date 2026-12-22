@@ -1,0 +1,7 @@
+# Third-party source, generated runtimes and any local game assets stay private.
+/games/gta3/.local/
+/games/gta3/runtime/
+/games/gta3/gamefiles/
+/games/gta3/*.zip
+*.pyc
+__pycache__/

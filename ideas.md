@@ -23,4 +23,4 @@ The supplied `nikehub350 (2) (1).html` file is a visual reference for the star b
 - Only add new games that Iain chooses.
 
 ## Status
-Ideas only — no launcher implementation yet.
+The first launcher interface is implemented. GTA III is the first selected game, with an original placeholder cover and local build/import setup in `games/gta3/`. Its engine and game data are not included in the public repository; full gameplay requires a successful local build and Iain's own game installation.
