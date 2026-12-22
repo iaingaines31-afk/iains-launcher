@@ -1,19 +1,19 @@
 # Iain's Launcher
 
-An original, lightweight game library with animated stars, live search and a clickable game tile.
+An original, lightweight game library with animated stars, live search and game tiles.
 
-## Run the launcher
+## Open as a website
 
-Download or clone this repository, open a terminal in its root, and run:
+Publish the repository root to a static web host. This project needs no backend or desktop launcher. For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose **main / (root)**, and save. After Pages is deployed, open its displayed site URL in Chrome. The game and all styles use relative paths, so the launcher also works inside a subdirectory of another website.
 
-```sh
-python serve.py
-```
+The launcher library can open directly from `index.html` too, but WebAssembly games must run through HTTP or HTTPS, not `file://`.
 
-Open **http://127.0.0.1:8080/**. Stop the local server with Ctrl+C.
+## GTA III
 
-## Games
+The first tile opens `games/gta3/index.html`. The game page checks WebAssembly, WebGL 2, and the expected static runtime files before enabling Play. Players do not need Python, CMake, Emscripten, or Linux. They need Chrome and their own compatible GTA III installation data.
 
-- **GTA III** — local setup using your own GTA3-WASM source archive and legally obtained game installation. See [games/gta3/README.md](games/gta3/README.md). The public repository contains only original launcher and setup code, not the game engine, game data or original artwork.
+The runtime is **not yet included**: the supplied archive contains a third-party source port, not finished WASM binaries, and its redistribution permission has not been established. Build and publish the runtime only if you have the applicable permissions, following [the owner setup guide](games/gta3/README.md). Never publish original GTA III game data without permission.
 
-The launcher itself works without external dependencies. GTA III requires the separate native-to-WebAssembly build and its game files. The tile's original skyline placeholder is not official game artwork.
+## Local preview (optional)
+
+Website maintainers who want a local preview may still run `python serve.py` and visit http://127.0.0.1:8080/. This is not needed for visitors to a hosted site.
