@@ -2,6 +2,7 @@
   'use strict';
 
   const CACHE_NAME = 'gta3-chunks-116440535';
+  const BASE_PATH = '/iains-launcher';
   const PACKAGE_SIZE = 116440535;
   const CHUNKS = [
     'gta3-data.data.00',
@@ -21,7 +22,7 @@
   }
 
   function filePaths() {
-    return [...CHUNKS.map(name => '/gta3sky/' + name), '/games/gta3/re3.wasm'];
+    return [...CHUNKS.map(name => BASE_PATH + '/gta3sky/' + name), BASE_PATH + '/games/gta3/re3.wasm'];
   }
 
   async function hasCachedPackage() {
