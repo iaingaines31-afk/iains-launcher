@@ -1,0 +1,156 @@
+name: GTA III GitHub Pages play test
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-play-test:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Check the published files and launch GTA III (10-minute limit)
+        timeout-minutes: 12
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+
+          const BASE = 'https://iaingaines31-afk.github.io/iains-launcher';
+          const CHUNKS = [
+            ['gta3-data.data.00', 20971520],
+            ['gta3-data.data.01', 20971520],
+            ['gta3-data.data.02', 20971520],
+            ['gta3-data.data.03', 20971520],
+            ['gta3-data.data.04', 20971520],
+            ['gta3-data.data.05', 11582935]
+          ];
+          const REQUIRED = [
+            '/gta3sky/packages.js',
+            '/games/gta3/index.js',
+            '/games/gta3/game.js',
+            '/games/gta3/preload_files.list',
+            '/games/gta3/warm.json',
+            '/games/gta3/re3.wasm',
+            ...CHUNKS.map(([name]) => '/gta3sky/' + name)
+          ];
+
+          (async () => {
+            const started = Date.now();
+            const browser = await chromium.launch({
+              headless: true,
+              args: [
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--enable-webgl',
+                '--enable-webgl2',
+                '--use-gl=angle',
+                '--use-angle=swiftshader',
+                '--enable-unsafe-swiftshader'
+              ]
+            });
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push('pageerror: ' + error.message));
+            page.on('requestfailed', request => {
+              errors.push('request failed: ' + request.url() + ' — ' +
+                (request.failure()?.errorText || 'unknown network error'));
+            });
+            page.on('response', response => {
+              if (response.status() >= 400 &&
+                  (response.url().includes('/gta3sky/') || response.url().includes('/games/gta3/'))) {
+                errors.push('HTTP ' + response.status() + ': ' + response.url());
+              }
+            });
+
+            try {
+              console.log('1) Checking GitHub Pages asset URLs…');
+              for (const path of REQUIRED) {
+                const response = await page.request.head(BASE + path, { timeout: 60000 });
+                if (!response.ok()) {
+                  throw new Error('GitHub Pages returned HTTP ' + response.status() + ' for ' + path);
+                }
+                const length = Number(response.headers()['content-length'] || 0);
+                if (path.includes('gta3-data.data.') ) {
+                  const expected = CHUNKS.find(([name]) => path.endsWith(name))[1];
+                  if (length && length !== expected) {
+                    throw new Error(path + ' has Content-Length ' + length + '; expected ' + expected);
+                  }
+                }
+                console.log('  OK ' + path + ' (' + response.status() + (length ? ', ' + length + ' bytes' : '') + ')');
+              }
+
+              console.log('2) Opening the hosted player…');
+              const nav = await page.goto(BASE + '/games/gta3/index.html?playtest=' + Date.now(), {
+                waitUntil: 'domcontentloaded',
+                timeout: 90000
+              });
+              if (!nav || !nav.ok()) {
+                throw new Error('Player page failed to load: HTTP ' + (nav ? nav.status() : 'no response'));
+              }
+
+              await page.waitForFunction(
+                () => typeof window.__startGTA3 === 'function',
+                null,
+                { timeout: 30000 }
+              );
+
+              const webgl2 = await page.evaluate(() => {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl2');
+                if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+                return !!gl;
+              });
+              if (!webgl2) throw new Error('Play-test browser could not create a WebGL 2 context.');
+
+              console.log('3) Clicking Play GTA III…');
+              await page.locator('#play-button').click();
+              await page.waitForFunction(
+                () => window.DATA_PACKAGE?.remote_package_size === 116440535,
+                null,
+                { timeout: 60000 }
+              );
+              console.log('  OK packages.js loaded and exposed the expected data manifest.');
+
+              console.log('4) Waiting for the game to reach its playable state (maximum 10 minutes)…');
+              await page.waitForFunction(
+                () => document.body.classList.contains('game-started') ||
+                  document.getElementById('status')?.getAttribute('data-state') === 'error',
+                null,
+                { timeout: 600000, polling: 1000 }
+              );
+
+              const state = await page.evaluate(() => ({
+                started: document.body.classList.contains('game-started'),
+                status: document.getElementById('status')?.textContent || '',
+                error: document.getElementById('status')?.getAttribute('data-state') || ''
+              }));
+
+              if (!state.started) {
+                throw new Error('Game did not become playable: ' + state.status + ' ' + state.error);
+              }
+
+              console.log('PASS: GTA III reached its in-game state in ' +
+                ((Date.now() - started) / 1000).toFixed(1) + ' seconds.');
+              if (errors.length) console.log('Non-fatal browser messages: ' + errors.slice(0, 10).join('\n'));
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => {
+            console.error('GTA III play test failed:', error.stack || error);
+            process.exit(1);
+          });
+          NODE
