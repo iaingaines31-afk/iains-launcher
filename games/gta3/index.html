@@ -119,6 +119,10 @@ document.addEventListener('DOMContentLoaded', () => {
       button.title = 'The game loader did not start. Reload this page.';
     }
   });
+  if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
+    // Auto-start after the player DOM and deferred loader scripts are ready.
+    button.click();
+  }
   document.addEventListener('fullscreenchange', () => {
     const full = document.getElementById('hud-fullscreen-btn');
     if (full) full.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
