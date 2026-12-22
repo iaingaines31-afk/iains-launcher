@@ -1,0 +1,3 @@
+Source: https://github.com/michidk/sidebyside
+Commit: c290ee1c268114ce0b00092ed22640e7d3930dcf
+Build path: /iains-launcher/browser/runtime/
