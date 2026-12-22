@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0f14">
+<title>IainHub — Browser VM</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#151922;--panel2:#1b202b;--text:#f3f5f8;--muted:#929aaa;--line:#292f3b;--accent:#c7ff45;--ink:#11150b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}
+.shell{width:min(1000px,calc(100% - 40px));margin:auto}
+.topbar{height:76px;display:flex;align-items:center;gap:30px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}.brand-mark{width:31px;height:31px;display:grid;place-items:center;background:var(--accent);color:var(--ink);border-radius:7px;font-size:22px;font-weight:950;font-style:italic;padding-right:3px}.brand-name{font-size:15px;font-weight:900;letter-spacing:.045em;font-style:italic}
+nav{display:flex;align-items:center;gap:22px;height:100%}nav a{height:100%;display:flex;align-items:center;color:var(--muted);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.09em;position:relative}nav a:hover,nav a.active{color:#fff}nav a.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
+.status{margin-left:auto;color:var(--muted);font:600 10px var(--mono);letter-spacing:.09em}.status:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #c7ff4570}
+main{padding:58px 0 45px}.eyebrow{margin:0 0 9px;color:var(--accent);font:700 10px var(--mono);letter-spacing:.14em}h1{margin:0;font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1;letter-spacing:-.06em}.intro{max-width:610px;margin:14px 0 30px;color:var(--muted);font-size:14px}
+.browser-card{padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:11px;background:linear-gradient(135deg,#191f2a,#121720);box-shadow:0 20px 70px #0004}
+.card-heading{display:flex;align-items:center;gap:13px;margin-bottom:25px}.chrome-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid #ffffff18;border-radius:10px;background:#202a36;font-size:21px}.card-heading strong{display:block;font-size:16px}.card-heading small{display:block;margin-top:3px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+label{display:block;margin-bottom:8px;color:#cbd2dd;font-size:11px;font-weight:800;letter-spacing:.05em}.address-row{display:flex;gap:10px}.address-row input{width:100%;min-width:0;height:49px;padding:0 14px;border:1px solid #3a4352;border-radius:7px;outline:0;background:#0b0e14;color:#fff;font:13px var(--font)}.address-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #c7ff451a}
+.launch{min-width:175px;border:0;border-radius:7px;background:var(--accent);color:var(--ink);font-size:12px;font-weight:950;letter-spacing:.09em;cursor:pointer}.launch:hover{filter:brightness(1.08)}.launch:active{transform:translateY(1px)}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}.quick span{margin-right:3px;color:var(--muted);font:10px var(--mono);letter-spacing:.05em}.quick button{border:1px solid var(--line);border-radius:6px;background:#202633;color:#dce2eb;padding:7px 10px;font-size:11px;cursor:pointer}.quick button:hover{border-color:#66734d;color:#fff}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.note{padding:15px;border:1px solid var(--line);border-radius:8px;background:#11161f}.note strong{display:block;margin-bottom:5px;font-size:11px}.note p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.warning{margin-top:18px;padding:13px 15px;border-left:2px solid #d4a64c;background:#1d1a14;color:#c9c0ad;font-size:11px;line-height:1.6}.warning b{color:#f1dfb9}
+footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;border-top:1px solid var(--line);color:#707989;font:9px var(--mono);letter-spacing:.07em}footer b{color:#c2c8d1}
+@media(max-width:620px){.shell{width:calc(100% - 30px)}.topbar{height:64px;gap:16px}.brand-name{font-size:13px}nav{gap:14px}nav a{font-size:9px}.status{font-size:8px}main{padding:39px 0 30px}.address-row{flex-direction:column}.launch{height:47px}.notes{grid-template-columns:1fr}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="../" aria-label="IainHub home"><span class="brand-mark">I</span><span class="brand-name">IAINHUB</span></a>
+  <nav aria-label="Main navigation"><a href="../">GAMES</a><a class="active" href="./" aria-current="page">BROWSER</a></nav>
+  <div class="status">BROWSER VM</div>
+</header>
+<main class="shell">
+  <p class="eyebrow">WEB BROWSER · VIRTUAL MACHINE</p>
+  <h1>Browse the internet.</h1>
+  <p class="intro">Launch a separate Chromium browser running inside a WebAssembly-powered Linux virtual machine. Enter a website or search below.</p>
+  <section class="browser-card" aria-label="Launch Chromium">
+    <div class="card-heading"><div class="chrome-icon" aria-hidden="true">🌐</div><div><strong>Chromium VM</strong><small>ONE BROWSER · ONE VIRTUAL MACHINE</small></div></div>
+    <form id="launch-form">
+      <label for="address">WEBSITE OR SEARCH</label>
+      <div class="address-row">
+        <input id="address" name="address" type="text" value="https://www.google.com" placeholder="example.com or search the web" autocomplete="url" spellcheck="false" required>
+        <button class="launch" type="submit">LAUNCH CHROMIUM ↗</button>
+      </div>
+    </form>
+    <div class="quick"><span>QUICK OPEN</span><button type="button" data-url="https://www.google.com">Google</button><button type="button" data-url="https://www.youtube.com">YouTube</button><button type="button" data-url="https://wikipedia.org">Wikipedia</button><button type="button" data-url="https://github.com">GitHub</button></div>
+  </section>
+  <section class="notes" aria-label="Browser information">
+    <div class="note"><strong>First launch</strong><p>It may take a few minutes to download Chromium's files. Later launches can reuse the browser cache.</p></div>
+    <div class="note"><strong>Chromebook performance</strong><p>This is a real browser running in an emulated Linux VM, so it uses much more memory and CPU than a normal tab.</p></div>
+  </section>
+  <p class="warning"><b>Important:</b> This opens Chromium as a full browser page, not an iframe. It is a separate browser session: your normal Chrome extensions, saved passwords, bookmarks and logins do not automatically carry over. The hosted VM uses public network relays, so avoid entering sensitive information.</p>
+</main>
+<footer class="shell"><span><b>IAINHUB</b> · BROWSER VM</span><span>POWERED BY AN OPEN-SOURCE BROWSER VM PROJECT</span></footer>
+<script>
+(() => {
+  const input = document.getElementById("address");
+  const form = document.getElementById("launch-form");
+  const QUICK = [...document.querySelectorAll("[data-url]")];
+  function destination(value) {
+    const text = value.trim();
+    if (!text) throw new Error("Enter a website or search.");
+    let candidate = text;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(candidate)) {
+      candidate = candidate.includes(".") && !/\s/.test(candidate)
+        ? "https://" + candidate
+        : "https://www.google.com/search?q=" + encodeURIComponent(candidate);
+    }
+    const parsed = new URL(candidate);
+    if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Only HTTP and HTTPS websites are supported.");
+    return parsed.href;
+  }
+  function launch(value) {
+    try {
+      const target = destination(value);
+      const app = new URL("https://michidk.github.io/sidebyside/");
+      app.searchParams.set("url", target);
+      app.searchParams.set("browsers", "chromium");
+      app.searchParams.set("mem", "2048");
+      app.searchParams.set("sessions", "1");
+      window.location.assign(app.href);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "That address could not be opened.");
+    }
+  }
+  form.addEventListener("submit", event => { event.preventDefault(); launch(input.value); });
+  QUICK.forEach(button => button.addEventListener("click", () => { input.value = button.dataset.url; launch(input.value); }));
+})();
+</script>
+</body>
+</html>
