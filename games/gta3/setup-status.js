@@ -1,29 +1,66 @@
 (() => {
+  'use strict';
   const message = document.getElementById('status-message');
   const status = document.getElementById('runtime-status');
   const instructions = document.getElementById('setup-instructions');
+  const heading = document.getElementById('unavailable-heading');
+  const detail = document.getElementById('unavailable-detail');
   const ready = document.getElementById('ready-instructions');
   const play = document.getElementById('play');
   const recheck = document.getElementById('recheck');
+  const paths = [
+    ['runtime/web/index.html', /text\/html/i],
+    ['runtime/web/build/re3_wasm.js', /(?:java|ecma)script/i],
+    ['runtime/web/build/re3_wasm.wasm', /application\/wasm/i],
+    ['runtime/web/asset-manifest.json', /application\/json/i],
+    ...['vfs.js', 'saves.js', 'input.js', 'perf.js', 'boot.js', 'launcher.js']
+      .map(file => ['runtime/web/' + file, /(?:java|ecma)script/i])
+  ];
+  async function checkFile([path, mime]) {
+    const response = await fetch(path, {method: 'HEAD', cache: 'no-store'});
+    if (!response.ok || !mime.test(response.headers.get('content-type') || '')) {
+      throw new Error(path + ' is missing or served with the wrong content type.');
+    }
+  }
+  function unavailable(title, explanation) {
+    heading.textContent = title;
+    detail.textContent = explanation;
+    message.textContent = title;
+  }
   async function check() {
     recheck.disabled = true;
-    message.textContent = 'Checking for the local runtime…';
     status.classList.remove('ready');
-    instructions.hidden = false; ready.hidden = true; play.hidden = true;
+    message.textContent = 'Checking browser and game runtime…';
+    instructions.hidden = false;
+    ready.hidden = true;
+    play.hidden = true;
     try {
-      if (location.protocol === 'file:') throw new Error('Start the local server first.');
-      const paths = ['runtime/web/index.html','runtime/web/build/re3_wasm.js','runtime/web/build/re3_wasm.wasm'];
-      const answers = await Promise.all(paths.map(path => fetch(path, {method:'HEAD',cache:'no-store'})));
-      const wasmType = answers[2].headers.get('content-type') || '';
-      if (!answers.every(answer => answer.ok) || !wasmType.includes('application/wasm')) {
-        throw new Error('The local WASM build is not installed yet.');
+      if (location.protocol === 'file:') {
+        unavailable('Open the hosted website', 'The game cannot load WebAssembly from a downloaded HTML file. Open the launcher at its HTTP or HTTPS website address.');
+        return;
       }
+      if (typeof WebAssembly !== 'object') {
+        unavailable('WebAssembly is unavailable', 'Try an up-to-date version of Chrome with WebAssembly enabled.');
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl2');
+      if (!gl) {
+        unavailable('WebGL 2 is unavailable', 'Enable hardware acceleration in Chrome and try again on a compatible device.');
+        return;
+      }
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      await Promise.all(paths.map(checkFile));
       status.classList.add('ready');
-      message.textContent = 'Runtime files detected.';
-      instructions.hidden = true; ready.hidden = false; play.hidden = false;
+      message.textContent = 'Browser supported · Runtime files found';
+      instructions.hidden = true;
+      ready.hidden = false;
+      play.hidden = false;
     } catch (error) {
-      message.textContent = error.message === 'Start the local server first.' ? error.message : 'Local runtime not available — complete the setup below.';
-    } finally { recheck.disabled = false; }
+      unavailable('Game runtime not published yet', 'The website owner needs to publish the compatible browser runtime, or correct its hosting settings. Please try again later.');
+    } finally {
+      recheck.disabled = false;
+    }
   }
   recheck.addEventListener('click', check);
   check();
