@@ -19,5 +19,22 @@
   }
 
   input.addEventListener('input', filterGames);
+  const dialog = document.getElementById('game-dialog');
+  const close = document.getElementById('dialog-close');
+  const gtaTile = document.querySelector('.game-tile[data-name*="Grand Theft Auto"]');
+  if (dialog && gtaTile) {
+    gtaTile.addEventListener('click', event => {
+      event.preventDefault();
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else window.location.href = gtaTile.href;
+    });
+    close?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dialog.open) dialog.close();
+    });
+  }
   filterGames();
 })();
