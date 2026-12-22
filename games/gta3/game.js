@@ -37,7 +37,7 @@ const vq = (url) => {
   const raw = String(url);
   const resolved = raw.startsWith(DEPLOYMENT_PREFIX)
     ? raw
-    : DEPLOYMENT_PREFIX + raw.replace(/^\\/+/, '');
+    : DEPLOYMENT_PREFIX + raw.replace(/^\/+/, '');
   const v = window.__gameAssetVersion;
   if (!v) return resolved;
   return resolved + (resolved.indexOf('?') === -1 ? '?' : '&') + 'v=' + v;
