@@ -1,20 +1,20 @@
 # Iain's Launcher
 
-An original, lightweight game library with a browser-based Chromium VM launch page.
+An original, lightweight game library with a self-hosted Chromium virtual-browser launch page.
 
 ## Supported platform
 
 The game-library page is a static website and can be opened on a modern browser. GTA III's separate game runtime still has its own platform and compatibility requirements described below.
 
-The **Browser** link opens a separate Chromium browser running in a Linux virtual machine inside the browser tab. It is intended for modern desktop browsers and Chromebooks with enough memory, but performance depends heavily on the device. The browser VM project recommends at least 8 GiB of RAM.
+The **Browser** link opens Chromium in a Linux virtual machine running inside the browser tab. It is intended for modern desktop browsers and Chromebooks with enough memory, but performance depends heavily on the device. The upstream browser VM project recommends at least 8 GiB of RAM.
 
 ## Browser VM (Chromium)
 
-Open the **BROWSER** tab in the site, enter a website or search, and choose **LAUNCH CHROMIUM**. It opens the hosted browser VM as a normal top-level page; it is not embedded in an iframe.
+Open the **BROWSER** tab in the site, enter a website or search, and choose **LAUNCH CHROMIUM**. The VM interface is built into `browser/runtime/` by [the GitHub Actions workflow](.github/workflows/build-browser-vm.yml), using the open-source [Side by Side](https://github.com/michidk/sidebyside) project (MIT or Apache-2.0). It is served from this repository's GitHub Pages site, rather than embedded from a third-party iframe.
 
-The browser runtime is provided by [Side by Side](https://github.com/michidk/sidebyside), an open-source project licensed under MIT or Apache-2.0. The first launch downloads browser components and can take a few minutes. IainHub launches Chromium only to reduce resource use; the virtual browser still needs substantial RAM and CPU.
+The first launch downloads Chromium's browser packages from the Nix package cache and can take a few minutes. IainHub starts Chromium only, rather than several browsers together. The VM still uses about 2 GiB of memory for one browser and guest pages can be slower than normal Chrome because the browser runs emulated.
 
-This is a separate browser session. It does not inherit extensions, passwords, bookmarks or logins from the Chromebook's normal Chrome browser. Its default network connection uses public Wisp relays; those relays can see the destination hosts the virtual browser connects to. Avoid entering sensitive information into the virtual browser.
+This is a separate browser session. It does not inherit extensions, passwords, bookmarks or logins from the Chromebook's normal Chrome browser. Its default internet connection uses public Wisp relays; those relays can see the destination hosts the virtual browser connects to. Avoid entering sensitive information into the virtual browser. A link to the upstream hosted demo is included as a fallback while the self-hosted VM build is being published.
 
 ## Open as a website
 
