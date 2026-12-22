@@ -34,7 +34,7 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
 <main class="shell">
   <p class="eyebrow">WEB BROWSER · VIRTUAL MACHINE</p>
   <h1>Browse the internet.</h1>
-  <p class="intro">Launch a separate Chromium browser running inside a WebAssembly-powered Linux virtual machine. Enter a website or search below.</p>
+  <p class="intro">Launch Chromium in a Linux virtual machine running inside your browser. Websites are rendered by Chromium itself, not embedded as third-party iframes.</p>
   <section class="browser-card" aria-label="Launch Chromium">
     <div class="card-heading"><div class="chrome-icon" aria-hidden="true">🌐</div><div><strong>Chromium VM</strong><small>ONE BROWSER · ONE VIRTUAL MACHINE</small></div></div>
     <form id="launch-form">
@@ -50,9 +50,9 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
     <div class="note"><strong>First launch</strong><p>It may take a few minutes to download Chromium's files. Later launches can reuse the browser cache.</p></div>
     <div class="note"><strong>Chromebook performance</strong><p>This is a real browser running in an emulated Linux VM, so it uses much more memory and CPU than a normal tab.</p></div>
   </section>
-  <p class="warning"><b>Important:</b> This opens Chromium as a full browser page, not an iframe. It is a separate browser session: your normal Chrome extensions, saved passwords, bookmarks and logins do not automatically carry over. The hosted VM uses public network relays, so avoid entering sensitive information.</p>
+  <p class="warning"><b>Important:</b> This opens Chromium as a full browser page, not an iframe. It is a separate browser session: your normal Chrome extensions, saved passwords, bookmarks and logins do not automatically carry over. The VM uses public network relays, so avoid entering sensitive information.</p>
 </main>
-<footer class="shell"><span><b>IAINHUB</b> · BROWSER VM</span><span>POWERED BY AN OPEN-SOURCE BROWSER VM PROJECT</span></footer>
+<footer class="shell"><span><b>IAINHUB</b> · BROWSER VM</span><span>VM ENGINE: <a href="https://github.com/michidk/sidebyside" target="_blank" rel="noopener" style="color:inherit">SIDE BY SIDE</a></span></footer>
 <script>
 (() => {
   const input = document.getElementById("address");
@@ -74,7 +74,7 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
   function launch(value) {
     try {
       const target = destination(value);
-      const app = new URL("https://michidk.github.io/sidebyside/");
+      const app = new URL("runtime/", window.location.href);
       app.searchParams.set("url", target);
       app.searchParams.set("browsers", "chromium");
       app.searchParams.set("mem", "2048");
