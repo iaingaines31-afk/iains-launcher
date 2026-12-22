@@ -5,3 +5,6 @@
 /games/gta3/*.zip
 *.pyc
 __pycache__/
+
+# Owner-generated export (review before deploying)
+/site-output/
