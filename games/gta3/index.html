@@ -103,6 +103,7 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
   <p class="player-foot" style="display:block;margin-top:25px">Fan-made and unofficial. Browser runtime adapted from <a href="https://wasmarcade.com/" target="_blank" rel="noopener">WASM Arcade</a> with permission; credit is given to WASM Arcade and we will remove its material upon request. Grand Theft Auto III and related game content remain the property of their respective rights holders. This project is not affiliated with or endorsed by Rockstar Games.</p>
 </main>
 <script>
+document.addEventListener('DOMContentLoaded', () => {
 (() => {
   const button = document.getElementById('play-button');
   const picker = document.getElementById('runtime-zip-input');
@@ -144,6 +145,7 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
     if (full) full.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
   });
 })();
+});
 </script>
 </body>
 </html>
