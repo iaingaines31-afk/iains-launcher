@@ -3,94 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e7e3d9">
-<title>Grand Theft Auto III | Iain's Game Shelf</title>
+<meta name="theme-color" content="#0d0f14">
+<title>Grand Theft Auto III | IainHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../launcher.css?v=20261222-editorial">
+
+<link rel="stylesheet" href="../launcher.css?v=20261222-nikehub">
 <style>
-.player-main{padding:26px 0 38px}
-.player-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 16px}
-.player-heading h1{font-size:clamp(28px,4vw,42px);margin:0}
-.player-heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
-#game-hud-bar{display:flex;align-items:center;gap:9px}
+.player-main{padding:28px 0 42px}
+.player-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 15px}
+.player-heading h1{margin:0;color:var(--text);font-size:clamp(28px,4.3vw,43px);font-weight:850;line-height:1.05;letter-spacing:-.05em}
+.player-heading h1 span{color:var(--accent)}
+.player-heading p{margin:4px 0 0;color:var(--muted);font-size:11px}
+#game-hud-bar{display:flex;align-items:center;gap:8px}
 #game-hud-bar[hidden]{display:none}
-.hud-title{color:var(--muted);font-size:13px;margin-right:6px}
-.player-button{border:1px solid #52617f;border-radius:10px;background:#182238;color:#f4f6fc;padding:9px 13px;font:600 13px system-ui;cursor:pointer}
-.player-button.primary{background:#a4b8ff;border-color:#a4b8ff;color:#0b122d;font-weight:800}
-.player-button:hover{filter:brightness(1.12)}
-.player-frame{width:100%;aspect-ratio:16/9;max-height:75vh;min-height:300px;background:#000;border:1px solid #36425c;border-radius:17px;overflow:hidden;box-shadow:0 24px 70px #0009}
+.hud-title{margin-right:5px;color:var(--muted);font-size:11px;font-weight:700}
+.player-button{border:1px solid var(--line);border-radius:7px;background:#202633;color:var(--text);padding:9px 13px;font:700 11px var(--font);cursor:pointer}
+.player-button.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:850}
+.player-button:hover{filter:brightness(1.1)}
+.player-button:disabled{opacity:.6;cursor:default}
+.player-frame{width:100%;aspect-ratio:16/9;max-height:75vh;min-height:300px;overflow:hidden;border:1px solid #353c49;border-radius:10px;background:#000;box-shadow:0 16px 45px #0005}
 #game-surface{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
 #canvas{display:block;width:100%;height:100%;outline:none;background:#000}
-.start-container{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:28px;padding:clamp(18px,5vw,58px);background:linear-gradient(90deg,#080b16f5 0%,#080b16dc 55%,#080b1699 100%),url('cover.png') center/cover no-repeat;opacity:1;transition:opacity .35s ease}
+.start-container{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:28px;padding:clamp(18px,5vw,58px);background:linear-gradient(90deg,#090c12f5 0%,#090c12dc 55%,#090c1270 100%),url('cover.png') center/cover no-repeat;opacity:1;transition:opacity .35s ease}
 .start-container.is-leaving{opacity:0;pointer-events:none}
 .start-container.is-gone{display:none}
 .start-copy{width:min(480px,100%)}
 .start-copy .eyebrow{margin-bottom:10px}
-.start-copy h2{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:0 0 12px}
-.start-copy p{color:#d1d8e7;max-width:48ch}
-.start-cover{width:min(31%,260px);max-height:75%;object-fit:contain;border-radius:12px;box-shadow:0 18px 55px #0009}
-.intro-container{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;padding:20px;background:#050815ed;opacity:1;transition:opacity .3s ease}
+.start-copy h2{margin:0 0 12px;color:#fff;font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1;letter-spacing:-.055em}
+.start-copy p{max-width:48ch;color:#c3cad5;font-size:13px}
+.start-cover{width:min(31%,260px);max-height:75%;object-fit:contain;border:1px solid #ffffff25;border-radius:8px;box-shadow:0 12px 35px #0008}
+.intro-container{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;padding:20px;background:#080a0fdc;backdrop-filter:blur(5px)}
 .intro-container[hidden]{display:none}
-.loading-panel{width:min(520px,100%);padding:26px;background:#111827;border:1px solid #34405c;border-radius:16px;text-align:center}
-.loading-panel h2{margin:0 0 10px;font-size:23px}
-.loading-panel #status{color:#d1d8e7;margin:0 0 17px;font-size:14px}
-#spinner{width:100%;height:9px;background:#30394c;border-radius:20px;overflow:hidden}
-.progress-bar-fill{height:100%;width:0;background:#9bafff;transition:width .15s linear}
+.loading-panel{width:min(520px,100%);padding:25px;background:#171c26;border:1px solid #343c4a;border-radius:10px;text-align:center}
+.loading-panel h2{margin:0 0 10px;color:var(--text);font-size:22px;font-weight:850}
+.loading-panel #status{margin:0 0 17px;color:#b6bfcd;font-size:12px}
+#spinner{width:100%;height:7px;overflow:hidden;border-radius:10px;background:#303745}
+.progress-bar-fill{height:100%;width:0;background:var(--accent);transition:width .15s linear}
 #progress{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-#tap-hint{position:absolute;z-index:12;bottom:12px;left:50%;transform:translateX(-50%);margin:0;padding:7px 12px;border-radius:9px;background:#111d;color:#fff;font-size:12px}
+#tap-hint{position:absolute;z-index:12;bottom:12px;left:50%;transform:translateX(-50%);margin:0;padding:7px 12px;border:1px solid #ffffff20;border-radius:6px;background:#151a24e8;color:#fff;font-size:11px}
 #game-surface #gta3-notice{z-index:30}
-.player-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12px}
-.player-foot a{color:#b8c7ff}
+.player-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:10px}
+.player-foot b{color:#e9edf4}
+.player-foot a{color:var(--accent)}
 html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden;background:#000}
 html:fullscreen .shell{width:100%;max-width:none;margin:0}
 html:fullscreen .topbar{height:52px;padding:0 16px}
 html:fullscreen .player-main{padding:0}
 html:fullscreen .player-heading,html:fullscreen .player-foot{display:none}
 html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0}
-@media(max-width:700px){.player-heading{align-items:start;flex-direction:column}.player-frame{min-height:220px}.start-container{flex-direction:column;gap:10px;text-align:center;background:linear-gradient(#080b16d9,#080b16f2),url('cover.png') center/cover}.start-cover{width:110px;max-height:28%}.start-copy h2{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.start-container,.intro-container{transition:none}}
-/* Editorial player skin */
-.player-main{padding:30px 0 42px}
-.player-heading h1{font:800 clamp(42px,7vw,74px)/.88 var(--display);letter-spacing:-.025em;text-transform:uppercase}
-.player-heading h1 span{color:var(--red)}
-.player-heading p{font:500 10px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-.player-frame{border:2px solid var(--ink);border-radius:0;box-shadow:8px 8px 0 var(--red)}
-#game-surface{background:#111}
-#canvas{background:#111}
-.start-container{background:linear-gradient(90deg,rgba(16,17,14,.96) 0%,rgba(16,17,14,.88) 51%,rgba(16,17,14,.28) 100%),url('cover.png') center/cover no-repeat}
-.start-copy .eyebrow{color:var(--acid);font:600 10px var(--mono);letter-spacing:.13em}
-.start-copy h2{font:800 clamp(43px,7vw,80px)/.8 var(--display);letter-spacing:-.025em;text-transform:uppercase;color:#f3efe5}
-.start-copy p{color:#d5d1c5;font-size:14px}
-.start-cover{border:2px solid #e7e3d9;border-radius:0;box-shadow:7px 7px 0 var(--red)}
-.player-button{border:1px solid #e7e3d9;border-radius:0;background:transparent;color:#f4f0e7;padding:11px 15px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.player-button.primary{background:var(--red);border-color:var(--red);color:white;font:700 13px var(--display);letter-spacing:.08em;padding:13px 20px}
-.player-button:hover{filter:brightness(1.13)}
-.hud-title{color:#e7e3d9;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.intro-container{background:#171814f2}
-.loading-panel{background:#e7e3d9;border:1px solid #171a16;border-radius:0;box-shadow:8px 8px 0 var(--red)}
-.loading-panel h2{font:800 38px/.9 var(--display);text-transform:uppercase}
-.loading-panel #status{font:500 11px var(--mono);color:#514f47}
-#spinner{height:8px;background:#c3beb2;border-radius:0}
-.progress-bar-fill{background:var(--red)}
-#tap-hint{border-radius:0;background:var(--acid);color:#171a16;font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.player-foot{font:500 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.player-foot b{color:var(--ink)}
-.player-foot a{color:var(--red)}
-@media(max-width:700px){.start-container{background:linear-gradient(rgba(16,17,14,.88),rgba(16,17,14,.96)),url('cover.png') center/cover}.player-frame{box-shadow:5px 5px 0 var(--red)}}
+@media(max-width:760px){.player-heading{align-items:start;flex-direction:column}.player-frame{min-height:220px}.start-container{flex-direction:column;gap:10px;text-align:center;background:linear-gradient(#090c12dc,#090c12f2),url('cover.png') center/cover}.start-cover{width:110px;max-height:28%}.start-copy h2{font-size:31px}.start-copy p{margin:8px auto}}
 </style>
-<script>window.__gameAssetVersion = '20261222-editorial';</script>
-<script src="../loader-ui.js?v=20261222-editorial" defer></script>
-<script src="runtime-archive.js?v=20261222-editorial" defer></script>
-<script src="gamepad-emulator.js?v=20261222-editorial" defer></script>
-<script src="game.js?v=20261222-editorial" defer></script>
+<script>window.__gameAssetVersion = '20261222-nikehub';</script>
+<script src="../loader-ui.js?v=20261222-nikehub" defer></script>
+<script src="runtime-archive.js?v=20261222-nikehub" defer></script>
+<script src="gamepad-emulator.js?v=20261222-nikehub" defer></script>
+<script src="game.js?v=20261222-nikehub" defer></script>
 </head>
 <body>
 <header class="shell topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">IL</span> IAIN'S GAME SHELF</div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">I</span> IAINHUB</div>
   <div style="display:flex;align-items:center;gap:12px">
-    <a class="back" href="../../index.html">← ALL GAMES</a>
+    <a class="back" href="../../index.html">← GAMES</a>
     <div id="game-hud-bar" hidden>
       <span class="hud-title">GTA III</span>
       <button class="player-button" id="hud-fullscreen-btn" type="button">Fullscreen</button>
