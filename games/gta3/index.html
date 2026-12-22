@@ -3,36 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
 <title>GTA III | Iain's Launcher</title>
 <link rel="stylesheet" href="../launcher.css">
-<script src="../launcher.js" defer></script>
+<style>
+.gta3-main{padding:34px 0 70px}
+.gta3-heading{margin:8px 0 22px}
+.gta3-heading h1{font-size:clamp(2.4rem,7vw,4.6rem);margin:0}
+.gta3-heading p{color:#9aa8bd}
+.gta3-card{background:rgba(17,25,42,.92);border:1px solid rgba(150,170,205,.18);border-radius:18px;padding:22px;margin:18px 0}
+.gta3-status{display:flex;gap:12px;align-items:flex-start;font-weight:650}
+.gta3-status.ready{color:#9be7be}
+.gta3-status.error{color:#ffc1b8}
+.gta3-detail{color:#b3bfd0;line-height:1.6}
+.gta3-missing{font:12px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;color:#ffc6bc;max-height:210px;overflow:auto;padding-left:20px}
+.gta3-stage{position:relative;background:#030508;border:1px solid #263247;border-radius:16px;overflow:hidden;min-height:360px;aspect-ratio:16/9}
+#canvas{display:block;width:100%;height:100%;min-height:360px;background:#030508}
+.intro-container{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(130deg,rgba(4,9,17,.9),rgba(5,8,14,.72));z-index:3}
+.start-container{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;transition:opacity .3s ease}
+.start-container.is-leaving{opacity:0;pointer-events:none}
+.start-container.is-gone{display:none}
+#start-game{border:0;border-radius:9px;padding:14px 28px;font-weight:800;letter-spacing:.08em;background:#c7d8ff;color:#111827;cursor:pointer}
+#start-game:disabled{opacity:.5;cursor:not-allowed}
+#spinner{width:min(340px,70vw);height:8px;background:#283447;border-radius:20px;overflow:hidden}
+.progress-bar-fill{height:100%;width:0;background:#9dbbff;transition:width .15s}
+#status,#loader-subtext,#tap-hint{color:#d2d9e6;font-size:13px;text-align:center}
+#loader-subtext{color:#95a5bc}
+#game-hud-bar{display:flex;gap:10px;justify-content:flex-end;padding:10px}
+#game-hud-bar button{padding:9px 13px;border-radius:8px;border:1px solid #46536a;background:#172236;color:#e8eef9;cursor:pointer}
+.gta3-credit{font-size:12px;color:#8d9bb0;line-height:1.6}
+@media(max-width:600px){.gta3-card{padding:15px}.gta3-stage{min-height:260px}#canvas{min-height:260px}}
+</style>
+<script src="../loader-ui.js" defer></script>
+<script src="gamepad-emulator.js" defer></script>
+<script src="game.js" defer></script>
 <script src="setup-status.js" defer></script>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<header class="shell topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div><a class="back" href="../../index.html">← Game library</a></header>
-<main class="shell setup-main">
-  <p class="eyebrow">WINDOWS PC EDITION</p>
-  <h1>GTA III<span>.</span></h1>
-  <section class="setup-card">
-    <p class="status" id="runtime-status" role="status"><span class="status-dot"></span><span id="status-message">Checking Windows PC and game runtime…</span></p>
-    <div id="setup-instructions">
-      <h2 id="unavailable-heading">Game unavailable</h2>
-      <p class="muted" id="unavailable-detail">This game needs a compatible Windows PC browser and a hosted WebAssembly runtime.</p>
-      <p class="muted">This edition is for Windows 10/11 PCs only. Chromebook, phone, tablet, macOS and Linux support are not included right now.</p>
+<header class="shell topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div>
+  <a class="back" href="../../index.html">← Game library</a>
+</header>
+<main class="shell gta3-main">
+  <p class="eyebrow">WINDOWS PC EDITION · FAN-MADE</p>
+  <section class="gta3-heading">
+    <h1>Grand Theft Auto III<span>.</span></h1>
+    <p>Independent browser launcher using the WASM Arcade runtime with permission.</p>
+  </section>
+  <section class="gta3-card" aria-live="polite">
+    <p class="gta3-status" id="runtime-status"><span class="status-dot"></span><span id="status-message">Checking browser and runtime files…</span></p>
+    <h2 id="unavailable-heading">Checking installation</h2>
+    <p class="gta3-detail" id="unavailable-detail">The launcher checks that every required runtime component is hosted before enabling Play.</p>
+    <div id="missing-files-wrap" hidden>
+      <p class="gta3-detail">These required files are not published yet:</p>
+      <ul class="gta3-missing" id="missing-files"></ul>
     </div>
     <div id="ready-instructions" hidden>
-      <h2>Ready to play</h2>
-      <p class="muted">Click Play GTA III, then choose the folder containing your own compatible GTA III PC game files when prompted. Those files stay in your browser.</p>
-      <p class="muted">Use an up-to-date Chrome or Edge browser with hardware acceleration enabled.</p>
+      <p class="gta3-detail">All runtime components were found. Press Start GTA III to launch. Use an up-to-date Chrome or Edge browser with hardware acceleration enabled.</p>
     </div>
-    <div class="actions">
-      <a class="action" id="play" href="runtime/web/index.html" hidden>Play GTA III</a>
-      <button class="action" id="recheck" type="button">Check again</button>
-      <a class="back" href="../../index.html">Back to games</a>
+    <button class="action" id="recheck" type="button">Check again</button>
+  </section>
+  <section class="gta3-stage" id="game-surface" aria-label="GTA III game display">
+    <canvas id="canvas" tabindex="0" aria-label="GTA III game canvas"></canvas>
+    <div class="intro-container" id="intro-container">
+      <div class="start-container">
+        <h2>GTA III</h2>
+        <p class="gta3-detail">Runtime readiness is checked above.</p>
+        <button id="start-game" type="button" hidden disabled>START GTA III</button>
+        <div id="spinner" hidden><div class="progress-bar-fill"></div></div>
+        <p id="status">Waiting for runtime files…</p>
+        <p id="loader-subtext">This is a fan-made project.</p>
+        <p id="tap-hint" hidden>Click the game to focus controls.</p>
+      </div>
     </div>
-    <noscript><p>Enable JavaScript to check and launch the game.</p></noscript>
+  </section>
+  <div id="game-hud-bar" hidden>
+    <button id="hud-fullscreen-btn" type="button">Fullscreen</button>
+    <button id="hud-exit-btn" type="button">Exit game</button>
+  </div>
+  <section class="gta3-card gta3-credit" id="gta3-notice">
+    <strong>Credits and rights:</strong> The browser runtime and loader are adapted from WASM Arcade and used with permission. This is an independent fan-made project and is not affiliated with or endorsed by WASM Arcade or Rockstar Games. Grand Theft Auto, its names, trademarks and original game content belong to their respective rights holders. Permission to reuse WASM Arcade materials does not by itself establish permission to redistribute third-party game assets. WASM Arcade may request removal of its materials, and this project will honor such a request. Applicable upstream open-source license notices must also be preserved.
   </section>
 </main>
+<script>
+document.getElementById('start-game').addEventListener('click', () => {
+  if (typeof window.__startGTA3 === 'function') window.__startGTA3();
+  else {
+    const status = document.getElementById('status');
+    if (status) status.textContent = 'The game startup script did not load. Reload the page.';
+  }
+});
+</script>
 </body>
 </html>
