@@ -3,36 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b16">
 <title>GTA III | Iain's Launcher</title>
 <link rel="stylesheet" href="../launcher.css">
-<script src="../launcher.js" defer></script>
-<script src="setup-status.js" defer></script>
+<style>
+.player-main{padding:26px 0 38px}
+.player-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 16px}
+.player-heading h1{font-size:clamp(28px,4vw,42px);margin:0}
+.player-heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
+#game-hud-bar{display:flex;align-items:center;gap:9px}
+#game-hud-bar[hidden]{display:none}
+.hud-title{color:var(--muted);font-size:13px;margin-right:6px}
+.player-button{border:1px solid #52617f;border-radius:10px;background:#182238;color:#f4f6fc;padding:9px 13px;font:600 13px system-ui;cursor:pointer}
+.player-button.primary{background:#a4b8ff;border-color:#a4b8ff;color:#0b122d;font-weight:800}
+.player-button:hover{filter:brightness(1.12)}
+.player-frame{width:100%;aspect-ratio:16/9;max-height:75vh;min-height:300px;background:#000;border:1px solid #36425c;border-radius:17px;overflow:hidden;box-shadow:0 24px 70px #0009}
+#game-surface{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+#canvas{display:block;width:100%;height:100%;outline:none;background:#000}
+.start-container{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:28px;padding:clamp(18px,5vw,58px);background:linear-gradient(90deg,#080b16f5 0%,#080b16dc 55%,#080b1699 100%),url('cover.png') center/cover no-repeat;opacity:1;transition:opacity .35s ease}
+.start-container.is-leaving{opacity:0;pointer-events:none}
+.start-container.is-gone{display:none}
+.start-copy{width:min(480px,100%)}
+.start-copy .eyebrow{margin-bottom:10px}
+.start-copy h2{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:0 0 12px}
+.start-copy p{color:#d1d8e7;max-width:48ch}
+.start-cover{width:min(31%,260px);max-height:75%;object-fit:contain;border-radius:12px;box-shadow:0 18px 55px #0009}
+.intro-container{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;padding:20px;background:#050815ed;opacity:1;transition:opacity .3s ease}
+.intro-container[hidden]{display:none}
+.loading-panel{width:min(520px,100%);padding:26px;background:#111827;border:1px solid #34405c;border-radius:16px;text-align:center}
+.loading-panel h2{margin:0 0 10px;font-size:23px}
+.loading-panel #status{color:#d1d8e7;margin:0 0 17px;font-size:14px}
+#spinner{width:100%;height:9px;background:#30394c;border-radius:20px;overflow:hidden}
+.progress-bar-fill{height:100%;width:0;background:#9bafff;transition:width .15s linear}
+#progress{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#tap-hint{position:absolute;z-index:12;bottom:12px;left:50%;transform:translateX(-50%);margin:0;padding:7px 12px;border-radius:9px;background:#111d;color:#fff;font-size:12px}
+#game-surface #gta3-notice{z-index:30}
+.player-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12px}
+.player-foot a{color:#b8c7ff}
+html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden;background:#000}
+html:fullscreen .shell{width:100%;max-width:none;margin:0}
+html:fullscreen .topbar{height:52px;padding:0 16px}
+html:fullscreen .player-main{padding:0}
+html:fullscreen .player-heading,html:fullscreen .player-foot{display:none}
+html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0}
+@media(max-width:700px){.player-heading{align-items:start;flex-direction:column}.player-frame{min-height:220px}.start-container{flex-direction:column;gap:10px;text-align:center;background:linear-gradient(#080b16d9,#080b16f2),url('cover.png') center/cover}.start-cover{width:110px;max-height:28%}.start-copy h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.start-container,.intro-container{transition:none}}
+</style>
+<script>window.__gameAssetVersion = '';</script>
+<script src="../loader-ui.js" defer></script>
+<script src="runtime-archive.js" defer></script>
+<script src="gamepad-emulator.js" defer></script>
+<script src="game.js" defer></script>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<header class="shell topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div><a class="back" href="../../index.html">← Game library</a></header>
-<main class="shell setup-main">
-  <p class="eyebrow">WINDOWS PC EDITION</p>
-  <h1>GTA III<span>.</span></h1>
-  <section class="setup-card">
-    <p class="status" id="runtime-status" role="status"><span class="status-dot"></span><span id="status-message">Checking Windows PC and game runtime…</span></p>
-    <div id="setup-instructions">
-      <h2 id="unavailable-heading">Game unavailable</h2>
-      <p class="muted" id="unavailable-detail">This game needs a compatible Windows PC browser and a hosted WebAssembly runtime.</p>
-      <p class="muted">This edition is for Windows 10/11 PCs only. Chromebook, phone, tablet, macOS and Linux support are not included right now.</p>
+<header class="shell topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a class="back" href="../../index.html">← Game library</a>
+    <div id="game-hud-bar" hidden>
+      <span class="hud-title">GTA III</span>
+      <button class="player-button" id="hud-fullscreen-btn" type="button">Fullscreen</button>
+      <button class="player-button" id="hud-exit-btn" type="button">Exit</button>
     </div>
-    <div id="ready-instructions" hidden>
-      <h2>Ready to play</h2>
-      <p class="muted">Click Play GTA III, then choose the folder containing your own compatible GTA III PC game files when prompted. Those files stay in your browser.</p>
-      <p class="muted">Use an up-to-date Chrome or Edge browser with hardware acceleration enabled.</p>
+  </div>
+</header>
+<main class="shell player-main">
+  <div class="player-heading">
+    <div><p class="eyebrow">WINDOWS PC · BROWSER GAME</p><h1>Grand Theft Auto III<span>.</span></h1><p>Fan-made browser launcher. Use Play to start, then Fullscreen for the game.</p></div>
+  </div>
+  <section class="player-frame" aria-label="GTA III game player">
+    <div id="game-surface">
+      <canvas id="canvas" aria-label="GTA III game canvas"></canvas>
+      <section class="start-container start-overlay">
+        <img class="start-cover" src="cover.png" alt="GTA III cover artwork">
+        <div class="start-copy">
+          <p class="eyebrow">READY TO PLAY</p>
+          <h2>Grand Theft Auto III</h2>
+          <p>The first launch downloads and prepares the browser runtime. Later launches can use the browser's saved cache.</p>
+          <button class="player-button primary" id="play-button" type="button">Play GTA III</button>
+        </div>
+      </section>
+      <section class="intro-container" hidden>
+        <div class="loading-panel">
+          <h2>Starting GTA III</h2>
+          <p id="status" role="status">Preparing browser runtime…</p>
+          <div id="spinner" role="progressbar" aria-label="Game loading progress"><div class="progress-bar-fill"></div></div>
+          <progress id="progress" max="100" value="0"></progress>
+        </div>
+      </section>
+      <p id="tap-hint" hidden>Tap the screen to continue</p>
+      <p id="gta3-notice" hidden></p>
     </div>
-    <div class="actions">
-      <a class="action" id="play" href="runtime/web/index.html" hidden>Play GTA III</a>
-      <button class="action" id="recheck" type="button">Check again</button>
-      <a class="back" href="../../index.html">Back to games</a>
-    </div>
-    <noscript><p>Enable JavaScript to check and launch the game.</p></noscript>
   </section>
+  <div class="player-foot">
+    <span>Controls: WASD / keyboard and mouse. Fullscreen is available after the game starts.</span>
+    <span>Browser storage is used for runtime cache and saves.</span>
+  </div>
+  <p class="player-foot" style="display:block;margin-top:25px">Fan-made and unofficial. Browser runtime adapted from <a href="https://wasmarcade.com/" target="_blank" rel="noopener">WASM Arcade</a> with permission; credit is given to WASM Arcade and we will remove its material upon request. Grand Theft Auto III and related game content remain the property of their respective rights holders. This project is not affiliated with or endorsed by Rockstar Games.</p>
 </main>
+<script>
+document.getElementById('play-button').addEventListener('click', () => {
+  if (typeof window.__startGTA3 === 'function') {
+    window.__startGTA3();
+  } else {
+    const status = document.getElementById('status');
+    const intro = document.querySelector('.intro-container');
+    if (intro) intro.hidden = false;
+    if (status) status.textContent = 'The game loader did not start. Reload the page and try again.';
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  const button = document.getElementById('hud-fullscreen-btn');
+  if (button) button.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Fullscreen';
+});
+</script>
 </body>
 </html>
