@@ -1,47 +1,58 @@
-# GTA III — local setup
+# GTA III — browser/website integration
 
-This folder connects the launcher to the GTA3-WASM project supplied by Iain. Its source ZIP is not a finished WebAssembly build. The original PC game's data and the upstream engine/source are not redistributed by this repository. Keep your copy on your computer.
+## For players on Chrome or Chromebook
 
-## 1. Prerequisites
+1. Open the **hosted launcher website**, not a downloaded file.
+2. Click the GTA III tile, then **Play GTA III** once the runtime is available.
+3. In the game interface, choose your own compatible GTA III PC installation folder, and start the engine when the asset check passes.
 
-- Your original `GTA3-WASM-main.zip` archive.
-- A legally obtained GTA III PC installation compatible with the supplied engine.
-- Python 3.9+, CMake and Ninja (recommended).
-- Emscripten SDK installed and activated in your terminal so `emcc` and `emcmake` are available. See the SDK's official installation instructions: https://emscripten.org/docs/getting_started/downloads.html
-- A current WebGL2/WebAssembly-capable browser such as Edge or Chrome.
+Chrome must support WebAssembly and WebGL 2. Imported game data and saves stay in browser storage. The site's visitors do not install Python, Linux, CMake or Emscripten.
 
-On Windows use the Emscripten SDK environment (run its `emsdk_env.bat` in Command Prompt). Then return to the launcher directory in that same terminal.
+## For the website owner only
 
-## 2. Build the engine
+The supplied `GTA3-WASM-main.zip` contains source and browser scripts, but no compiled runtime. No license granting redistribution has been established for the entire port; obtain permission before publishing any of its code/runtime. Owning a copy of the game does not grant permission to redistribute it.
 
-From the launcher repository root, run:
+Once you have authority to host a compatible runtime, the static game page expects the following paths:
 
-```sh
-python games/gta3/setup.py "C:\path\to\GTA3-WASM-main.zip"
+```
+games/gta3/runtime/
+  web/
+    index.html
+    styles.css
+    asset-manifest.json
+    vfs.js
+    saves.js
+    input.js
+    perf.js
+    boot.js
+    launcher.js
+    build/
+      re3_wasm.js
+      re3_wasm.wasm
+  docs/
+    GAME_ASSETS.md
 ```
 
-Replace the example path with the actual ZIP location. The setup script extracts the needed upstream build tree into a local, ignored folder and builds the existing `re3_wasm` target with Emscripten/CMake. The resulting JavaScript glue, WASM and upstream browser frontend are copied to the ignored `games/gta3/runtime/` folder. It never bundles your GTA III installation. The archive's authors and upstream project credits remain in the local runtime's original README.
+Keep the complete licensed frontend and the matching generated JS/WASM together, preserving upstream credits and applicable license notices. The supplied port has no pthread or SharedArrayBuffer requirement, according to its build configuration. Serve WebAssembly as `application/wasm`, JS as a JavaScript MIME type, JSON as `application/json` and HTML as `text/html`. Use HTTPS for public hosting. Do not redirect missing runtime assets to the home page.
 
-If you only want to validate and extract the source, add `--extract-only`.
+### Building once (optional owner workflow)
 
-## 3. Launch
+On a build computer, install Python 3.9+, CMake, Ninja (recommended), and Emscripten SDK. Activate the SDK, then run from the repository root:
 
 ```sh
-python serve.py
+python games/gta3/setup.py "path/to/GTA3-WASM-main.zip"
 ```
 
-Open http://127.0.0.1:8080/ and select the GTA III tile. The game's setup page checks for the installed runtime before displaying the Play button.
+The script builds the runtime locally under the ignored `games/gta3/runtime/` directory without copying any original game data into it. You may preview locally with `python serve.py`; visitors do not run that command.
 
-When the upstream game interface loads, select **Choose GTA III folder** and choose the original installation directory. Once the port reports your required assets are present, select **Start engine**. Your original assets are read locally by the browser. No game files need to be stored in or uploaded to this public repository.
+If you have the applicable redistribution rights, deploy the launcher and the authorized browser runtime together to a static host, at the paths above. Use the export helper to make a deployable folder containing only the launcher and the expected runtime files:
 
-## Troubleshooting
+```sh
+python games/gta3/export_site.py --permission-to-publish-runtime site-output
+```
 
-- **Runtime not available:** Build the WASM target first and restart the local server; you can use Check again on the game setup page.
-- **Missing emcmake / emcc / cmake:** Activate the SDK and ensure CMake is available on PATH.
-- **Missing game assets:** Select the complete original GTA III installation, not the source ZIP.
-- **Browser storage permission or storage quota:** The supplied port uses browser-local storage; allow sufficient disk space and try a normal, non-private browser window.
-- **Build errors:** Read the terminal output and the upstream manual in the extracted source tree. The port's toolchain may require a compatible Emscripten version.
+The helper keeps original game installation files, zipped sources and private build directories out of the export. Upload the **contents** of the output folder to your web host after reviewing the port's credits/license requirements.
 
-The launcher uses a loopback-only HTTP server that serves WebAssembly with the correct MIME type. Do not upload the local source, runtime, or original GTA III files to a public repository unless you have permission to redistribute them.
+## Current status
 
-**Validation status:** the source archive layout and launcher integration are checked; a full Emscripten build and gameplay still require the SDK and original game data on your computer.
+The static launcher integration is complete, but the game cannot actually launch until the authorized compiled runtime is hosted. Gameplay on Chromebook also depends on device performance and compatible game data.
