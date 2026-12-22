@@ -6,33 +6,27 @@
 <title>GTA III | Iain's Launcher</title>
 <link rel="stylesheet" href="../launcher.css">
 <script src="../launcher.js" defer></script>
-<script src="setup-status.js" defer></script>
+<style>
+.game-shell { width:min(1400px, calc(100% - 32px)); margin:24px auto 40px; }
+.game-frame { display:block; width:100%; height:min(78vh, 850px); min-height:520px; border:1px solid rgba(255,255,255,.18); border-radius:14px; background:#080b12; }
+.game-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0; }
+.game-note { opacity:.8; font-size:.9rem; }
+@media(max-width:650px) { .game-frame { min-height:420px; height:70vh; } }
+</style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="shell topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> IAIN'S LAUNCHER</div><a class="back" href="../../index.html">← Game library</a></header>
-<main class="shell setup-main">
+<main class="game-shell">
   <p class="eyebrow">WINDOWS PC EDITION</p>
   <h1>GTA III<span>.</span></h1>
-  <section class="setup-card">
-    <p class="status" id="runtime-status" role="status"><span class="status-dot"></span><span id="status-message">Checking Windows PC and game runtime…</span></p>
-    <div id="setup-instructions">
-      <h2 id="unavailable-heading">Game unavailable</h2>
-      <p class="muted" id="unavailable-detail">This game needs a compatible Windows PC browser and a hosted WebAssembly runtime.</p>
-      <p class="muted">This edition is for Windows 10/11 PCs only. Chromebook, phone, tablet, macOS and Linux support are not included right now.</p>
-    </div>
-    <div id="ready-instructions" hidden>
-      <h2>Ready to play</h2>
-      <p class="muted">Click Play GTA III, then choose the folder containing your own compatible GTA III PC game files when prompted. Those files stay in your browser.</p>
-      <p class="muted">Use an up-to-date Chrome or Edge browser with hardware acceleration enabled.</p>
-    </div>
-    <div class="actions">
-      <a class="action" id="play" href="runtime/web/index.html" hidden>Play GTA III</a>
-      <button class="action" id="recheck" type="button">Check again</button>
-      <a class="back" href="../../index.html">Back to games</a>
-    </div>
-    <noscript><p>Enable JavaScript to check and launch the game.</p></noscript>
-  </section>
+  <p class="muted">Loading the browser version from WASM Arcade. The game and its browser assets are served by that website; your GTA III PC files are not needed here.</p>
+  <div class="game-actions">
+    <a class="action" href="https://wasmarcade.app/play/gta-3" target="_blank" rel="noopener noreferrer">Open GTA III in a new tab</a>
+    <a class="back" href="../../index.html">Back to games</a>
+  </div>
+  <iframe class="game-frame" src="https://wasmarcade.app/play/gta-3" title="GTA III browser game hosted by WASM Arcade" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p class="game-note">If the game area stays blank or says it refused to connect, WASM Arcade does not allow its game page to be embedded. Use the “Open GTA III in a new tab” link above instead. Iain's Launcher does not host the game or its files.</p>
 </main>
 </body>
 </html>
