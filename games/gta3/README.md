@@ -1,58 +1,52 @@
-# GTA III — Windows PC browser integration
+# GTA III — WASM Arcade browser runtime integration
 
-## For Windows PC players
+This is an independent fan-made browser launcher for Windows 10/11. It adapts the WASM Arcade browser runtime and loader with permission from WASM Arcade. The live implementation is not embedded in an iframe.
 
-1. Open the hosted launcher website in a desktop browser on Windows 10 or Windows 11.
-2. Click the GTA III tile, then **Play GTA III** once the runtime is available.
-3. In the game interface, choose your own compatible GTA III PC installation folder, and start the engine when the asset check passes.
+## Runtime layout
 
-The browser must support WebAssembly and WebGL 2. Imported game data and saves stay in browser storage. Chromebook, phone, tablet, macOS and Linux support are not included in this version.
-
-## For the website owner only
-
-The supplied `GTA3-WASM-main.zip` contains source and browser scripts, but no compiled runtime. No license granting redistribution has been established for the entire port; obtain permission before publishing any of its code/runtime. Owning a copy of the game does not grant permission to redistribute it.
-
-Once you have authority to host a compatible runtime, the static game page expects the following paths:
+The text-based runtime/configuration files inspected from the WASM Arcade GTA III page are placed at their expected paths:
 
 ```
-games/gta3/runtime/
-  web/
-    index.html
-    styles.css
-    asset-manifest.json
-    vfs.js
-    saves.js
-    input.js
-    perf.js
-    boot.js
-    launcher.js
-    build/
-      re3_wasm.js
-      re3_wasm.wasm
-  docs/
-    GAME_ASSETS.md
+games/
+  loader-ui.js
+  gta3/
+    game.js
+    index.js
+    gamepad-emulator.js
+    preload_files.list
+    warm.json
+    re3.wasm                 # required binary; not included in this commit
+gta3sky/
+  packages.js
+  gta3-data.data.00          # required binary; not included in this commit
+  gta3-data.data.01
+  gta3-data.data.02
+  gta3-data.data.03
+  gta3-data.data.04
+  gta3-data.data.05
+gta3-assets/
+  local/                     # any per-file streamed assets required by the runtime
 ```
 
-Keep the complete licensed frontend and the matching generated JS/WASM together, preserving upstream credits and applicable license notices. Serve WebAssembly as `application/wasm`, JS as a JavaScript MIME type, JSON as `application/json` and HTML as `text/html`. Use HTTPS for public hosting. Do not redirect missing runtime assets to the home page.
+The game loader is patched to resolve all requests under the repository's GitHub Pages project path (`/iains-launcher/`) as well as a root-hosted local preview. The page checks for the loader, manifest, WebAssembly engine and six data chunks before enabling Start.
 
-### Building once (optional owner workflow)
+## Remaining setup
 
-On a Windows build computer, install Python 3.9+, CMake, Ninja (recommended), and Emscripten SDK. Activate the SDK, then run from the repository root:
+The inspection upload was a text capture of the live scripts and manifest. It did not contain the binary WebAssembly engine or binary data chunks. The status page will remain in **GTA III runtime is incomplete** until these files are added:
 
-```sh
-python games/gta3/setup.py "path/to/GTA3-WASM-main.zip"
-```
+- `games/gta3/re3.wasm`
+- `gta3sky/gta3-data.data.00` through `gta3-data.data.05`
 
-The script builds the runtime locally under the ignored `games/gta3/runtime/` directory without copying any original game data into it. You may preview locally with `python serve.py`; visitors do not run that command.
+The manifest reports an uncompressed data package size of 116,440,535 bytes. The six chunk URLs returned Brotli-encoded responses on WASM Arcade's server; browsers automatically decompress those responses when fetched. A file downloaded from JavaScript as a Blob is therefore the decoded response body, which is what the Emscripten package loader expects.
 
-If you have the applicable redistribution rights, deploy the launcher and the authorized browser runtime together to a static host at the paths above. Use the export helper to make a deployable folder containing only the launcher and the expected runtime files:
+Use GitHub Desktop or Git from a local clone for files larger than GitHub's 25 MB browser upload limit. GitHub's normal Git push has a 100 MB per-file limit, and GitHub Pages has separate publishing limits. Do not use Git LFS for files that must be served directly by GitHub Pages.
 
-```sh
-python games/gta3/export_site.py --permission-to-publish-runtime site-output
-```
+## Rights and attribution
 
-The helper keeps original game installation files, zipped sources and private build directories out of the export. Upload the **contents** of the output folder to your web host after reviewing the port's credits/license requirements.
+WASM Arcade gave permission to reuse, modify, host and stream copies of materials it owns or controls, subject to attribution, identifying the project as fan-made, and removing those materials if requested. This repository credits WASM Arcade and will honor a takedown request.
 
-## Current status
+WASM Arcade's permission does not necessarily grant rights to third-party content it does not own. The original GTA III game assets, names and trademarks belong to their respective rights holders. Do not redistribute those assets unless the relevant rights holder has authorized it. Preserve the applicable upstream open-source license notices for re3 and every other included project.
 
-The static launcher integration is complete, but the game cannot actually launch until the authorized compiled runtime is hosted. This edition is currently intended for Windows 10/11 desktop PCs only.
+## Browser support
+
+The current page targets Windows 10/11 desktop browsers with WebAssembly and WebGL 2. Chrome or Edge with hardware acceleration enabled is recommended.
