@@ -125,7 +125,7 @@ jobs:
               raise SystemExit("Could not uniquely locate early startup prefetch")
           main = main.replace(old_prefetch, "", 1)
 
-          saved_line = "  const saved = sessions && !benchmarking ? await loadSavedVm(key) : undefined;\\n"
+          saved_line = "  const saved = sessions && !benchmarking ? await loadSavedVm(key) : undefined;" + chr(10)
           if main.count(saved_line) != 1:
               raise SystemExit("Could not uniquely locate saved-VM lookup")
           main = main.replace(saved_line, saved_line + """  if (!saved) {
@@ -134,7 +134,7 @@ jobs:
           }
           """, 1)
 
-          fallback = "      await forgetSavedVm(key);\\n"
+          fallback = "      await forgetSavedVm(key);" + chr(10)
           if main.count(fallback) != 1:
               raise SystemExit("Could not uniquely locate saved-VM fallback")
           main = main.replace(fallback, fallback + """      // If a snapshot is unusable, preload packages before the clean boot.
