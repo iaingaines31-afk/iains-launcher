@@ -59,12 +59,12 @@ jobs:
                        'const res = await fetch(info.url, fresh ? { cache: "no-store" } : undefined);',
                        "fresh download cache mode")
           replace_once('''      const hit = await cache?.match(info.url).catch(() => undefined);
-                const cached = await hit?.arrayBuffer().catch(() => undefined);
-                if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
+      const cached = await hit?.arrayBuffer().catch(() => undefined);
+      if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
                        '''      if (fresh) await cache?.delete(info.url).catch(() => false);
-                const hit = fresh ? undefined : await cache?.match(info.url).catch(() => undefined);
-                const cached = await hit?.arrayBuffer().catch(() => undefined);
-                if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
+      const hit = fresh ? undefined : await cache?.match(info.url).catch(() => undefined);
+      const cached = await hit?.arrayBuffer().catch(() => undefined);
+      if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
                        "stale cache invalidation")
 
           start = source.find("export async function fetchNar(")
