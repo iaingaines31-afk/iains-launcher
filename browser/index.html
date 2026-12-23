@@ -47,8 +47,8 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
     <p style="margin:13px 0 0;color:var(--muted);font-size:10px">Not loading yet? <a href="https://michidk.github.io/sidebyside/?url=https%3A%2F%2Fwww.google.com%2F&browsers=chromium&mem=2048&sessions=1" target="_blank" rel="noopener" style="color:var(--accent)">Open the hosted Chromium demo ↗</a></p><div class="quick"><span>QUICK OPEN</span><button type="button" data-url="https://www.google.com">Google</button><button type="button" data-url="https://www.youtube.com">YouTube</button><button type="button" data-url="https://wikipedia.org">Wikipedia</button><button type="button" data-url="https://github.com">GitHub</button></div>
   </section>
   <section class="notes" aria-label="Browser information">
-    <div class="note"><strong>First launch</strong><p>It may take a few minutes to download Chromium's files. Later launches can reuse the browser cache.</p></div>
-    <div class="note"><strong>Chromebook performance</strong><p>This is a real browser running in an emulated Linux VM, so it uses much more memory and CPU than a normal tab.</p></div>
+    <div class="note"><strong>First launch</strong><p>Chromium's files are cached by your browser. Later launches can reuse them without saving a VM snapshot.</p></div>
+    <div class="note"><strong>Performance monitor</strong><p>CPU, RAM, network activity and browser-console messages are shown while it runs. A blank page with no network activity may be a site or network restriction, not a rendering delay.</p></div>
   </section>
   <p class="warning"><b>Important:</b> This opens Chromium as a full browser page, not an iframe. It is a separate browser session: your normal Chrome extensions, saved passwords, bookmarks and logins do not automatically carry over. The VM uses public network relays, so avoid entering sensitive information.</p>
 </main>
@@ -78,9 +78,11 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
       app.searchParams.set("url", target);
       app.searchParams.set("browsers", "chromium");
       app.searchParams.set("mem", "2048");
-      app.searchParams.set("sessions", "1");
-      // Ask the browser to keep the VM's package cache and saved snapshot
-      // between visits. Denial is harmless; the browser still launches.
+      // Session snapshots pause the VM while saving and slow interaction.
+      // Keep the package cache, but start a fresh VM for smoother browsing.
+      app.searchParams.set("stats", "1");
+      app.searchParams.set("console", "1");
+      // Ask the browser to preserve cached packages between visits.
       try { await navigator.storage?.persist?.(); } catch {}
       window.location.assign(app.href);
     } catch (error) {
