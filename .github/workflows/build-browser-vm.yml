@@ -32,6 +32,89 @@ jobs:
       - name: Check out the open-source browser VM
         run: git clone --depth 1 https://github.com/michidk/sidebyside.git .tmp-sidebyside
 
+      - name: Harden package downloads and retries
+        working-directory: .tmp-sidebyside
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          fetch_path = Path("src/vm/fetch-nar.ts")
+          source = fetch_path.read_text()
+
+          def replace_once(old, new, label):
+              global source
+              count = source.count(old)
+              if count != 1:
+                  raise SystemExit(f"Expected exactly one {label}; found {count}")
+              source = source.replace(old, new, 1)
+
+          replace_once('const CACHE = "nars-v1";',
+                       'const CACHE = "nars-v2";',
+                       "NAR cache version")
+          replace_once('async function download(info: PathInfo): Promise<Uint8Array<ArrayBuffer>> {',
+                       'async function download(info: PathInfo, fresh = false): Promise<Uint8Array<ArrayBuffer>> {',
+                       "download function signature")
+          replace_once('const res = await fetch(info.url);',
+                       'const res = await fetch(info.url, fresh ? { cache: "no-store" } : undefined);',
+                       "fresh download cache mode")
+          replace_once('''      const hit = await cache?.match(info.url).catch(() => undefined);
+                const cached = await hit?.arrayBuffer().catch(() => undefined);
+                if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
+                       '''      if (fresh) await cache?.delete(info.url).catch(() => false);
+                const hit = fresh ? undefined : await cache?.match(info.url).catch(() => undefined);
+                const cached = await hit?.arrayBuffer().catch(() => undefined);
+                if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);''',
+                       "stale cache invalidation")
+
+          start = source.find("export async function fetchNar(")
+          if start < 0:
+              raise SystemExit("Could not find fetchNar() to patch")
+          source = source[:start] + """async function clearCachedDownload(info: PathInfo): Promise<void> {
+            if (!globalThis.caches) return;
+            const clear = async () => {
+              const cache = await caches.open(CACHE).catch(() => undefined);
+              await cache?.delete(info.url).catch(() => false);
+            };
+            if (globalThis.navigator?.locks) {
+              await navigator.locks.request(`nar ${info.url}`, clear).catch(() => {});
+            } else {
+              await clear();
+            }
+          }
+
+          // A bad response must never poison future launches. Retry from the network,
+          // bypassing both Cache Storage and the browser HTTP cache, and keep hash checks.
+          export async function fetchNar(info: PathInfo, what: string): Promise<Uint8Array<ArrayBuffer>> {
+            let lastError: unknown;
+            for (let attempt = 0; attempt < 3; attempt++) {
+              try {
+                const compressed = await download(info, attempt > 0).catch((err) => {
+                  throw new Error(`${what}: ${err.message ?? err}`);
+                });
+                const nar = await unpack(info, compressed);
+                await checkHash(nar, info.narHash, what);
+                return nar;
+              } catch (err) {
+                lastError = err;
+                await clearCachedDownload(info);
+                if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+              }
+            }
+            const message = lastError instanceof Error ? lastError.message : String(lastError);
+            throw new Error(`${what}: failed after 3 verified download attempts (${message})`);
+          }
+          """
+          fetch_path.write_text(source)
+
+          store_path = Path("src/vm/store.ts")
+          store = store_path.read_text()
+          if store.count("const PARALLEL = 6;") != 1:
+              raise SystemExit("Could not uniquely locate package download concurrency setting")
+          store_path.write_text(store.replace("const PARALLEL = 6;", "const PARALLEL = 3;", 1))
+          print("Patched NAR cache version, fresh retries, hash verification, and download concurrency.")
+          PY
+
       - name: Build the static Chromium VM site
         working-directory: .tmp-sidebyside
         env:
