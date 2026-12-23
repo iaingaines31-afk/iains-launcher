@@ -71,7 +71,7 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
     if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Only HTTP and HTTPS websites are supported.");
     return parsed.href;
   }
-  function launch(value) {
+  async function launch(value) {
     try {
       const target = destination(value);
       const app = new URL("runtime/", window.location.href);
@@ -79,6 +79,9 @@ footer{display:flex;justify-content:space-between;gap:15px;padding:18px 0 25px;b
       app.searchParams.set("browsers", "chromium");
       app.searchParams.set("mem", "2048");
       app.searchParams.set("sessions", "1");
+      // Ask the browser to keep the VM's package cache and saved snapshot
+      // between visits. Denial is harmless; the browser still launches.
+      try { await navigator.storage?.persist?.(); } catch {}
       window.location.assign(app.href);
     } catch (error) {
       alert(error instanceof Error ? error.message : "That address could not be opened.");
