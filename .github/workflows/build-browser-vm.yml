@@ -117,29 +117,35 @@ jobs:
           # decompress the large startup packages on every resumed visit.
           main_path = Path("src/vm/main.ts")
           main = main_path.read_text()
-          old_prefetch = """  // Engine downloads overlap runtime loading and Linux boot, rather than waiting
-          // for the guest to follow a launcher wrapper to the large executable package.
-          for (const path of startupPaths(closure, browser)) store.prefetch(path, true);
-          """
+          nl = chr(10)
+          old_prefetch = nl.join([
+              "  // Engine downloads overlap runtime loading and Linux boot, rather than waiting",
+              "  // for the guest to follow a launcher wrapper to the large executable package.",
+              "  for (const path of startupPaths(closure, browser)) store.prefetch(path, true);",
+          ]) + nl
           if main.count(old_prefetch) != 1:
               raise SystemExit("Could not uniquely locate early startup prefetch")
           main = main.replace(old_prefetch, "", 1)
 
-          saved_line = "  const saved = sessions && !benchmarking ? await loadSavedVm(key) : undefined;" + chr(10)
+          saved_line = "  const saved = sessions && !benchmarking ? await loadSavedVm(key) : undefined;" + nl
           if main.count(saved_line) != 1:
               raise SystemExit("Could not uniquely locate saved-VM lookup")
-          main = main.replace(saved_line, saved_line + """  if (!saved) {
-            // Overlap first-boot package downloads with Linux boot.
-            for (const path of startupPaths(closure, browser)) store.prefetch(path, true);
-          }
-          """, 1)
+          resume_code = nl.join([
+              "  if (!saved) {",
+              "    // Overlap first-boot package downloads with Linux boot.",
+              "    for (const path of startupPaths(closure, browser)) store.prefetch(path, true);",
+              "  }",
+          ]) + nl
+          main = main.replace(saved_line, saved_line + resume_code, 1)
 
-          fallback = "      await forgetSavedVm(key);" + chr(10)
+          fallback = "      await forgetSavedVm(key);" + nl
           if main.count(fallback) != 1:
               raise SystemExit("Could not uniquely locate saved-VM fallback")
-          main = main.replace(fallback, fallback + """      // If a snapshot is unusable, preload packages before the clean boot.
-                for (const path of startupPaths(closure, browser)) store.prefetch(path, true);
-          """, 1)
+          fallback_code = nl.join([
+              "      // If a snapshot is unusable, preload packages before the clean boot.",
+              "      for (const path of startupPaths(closure, browser)) store.prefetch(path, true);",
+          ]) + nl
+          main = main.replace(fallback, fallback + fallback_code, 1)
           main_path.write_text(main)
           print("Patched package retries, cache version, startup prefetch, and saved-session resume.")
           PY
