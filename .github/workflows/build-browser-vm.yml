@@ -138,14 +138,18 @@ jobs:
           ]) + nl
           main = main.replace(saved_line, saved_line + resume_code, 1)
 
-          fallback = "      await forgetSavedVm(key);" + nl
-          if main.count(fallback) != 1:
-              raise SystemExit("Could not uniquely locate saved-VM fallback")
+          # Insert after the first cleanup call, which is the restore-failure branch.
+          fallback_call = "await forgetSavedVm(key);"
+          fallback_at = main.find(fallback_call)
+          if fallback_at < 0:
+              raise SystemExit("Could not locate saved-VM restore failure")
+          fallback_end = fallback_at + len(fallback_call)
           fallback_code = nl.join([
+              "",
               "      // If a snapshot is unusable, preload packages before the clean boot.",
               "      for (const path of startupPaths(closure, browser)) store.prefetch(path, true);",
-          ]) + nl
-          main = main.replace(fallback, fallback + fallback_code, 1)
+          ]) 
+          main = main[:fallback_end] + fallback_code + main[fallback_end:]
           main_path.write_text(main)
           print("Patched package retries, cache version, startup prefetch, and saved-session resume.")
           PY
