@@ -145,3 +145,17 @@ html:fullscreen .player-frame{width:100vw;height:calc(100vh - 52px);max-height:n
 .play-triangle{font-size:14px}
 .dialog-note{margin:10px 0 0;color:#82907d;font:10px var(--mono)}
 @media(max-width:620px){.dialog-layout{grid-template-columns:1fr;min-height:0}.dialog-cover-wrap{padding:20px 20px 8px;border-radius:10px 10px 0 0}.dialog-cover{width:auto;height:190px;max-width:100%}.dialog-details{padding:18px 22px 24px}.dialog-platform{margin-bottom:15px}.dialog-subtitle{margin:7px 0 15px}.dialog-meta{margin-bottom:9px}.dialog-play{margin-top:12px}.game-dialog{max-height:calc(100% - 24px);overflow-y:auto}}
+
+
+/* IainOS library artwork */
+.iainos-art{display:flex;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#283d24 0%,#111a15 45%,#080b0a 100%)}
+.iainos-art:before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(135deg,#c7ff4510,transparent 45%,#c7ff4508)}
+.iainos-window{width:66%;height:72%;overflow:hidden;border:1px solid #71865a70;border-radius:8px;background:#101710;box-shadow:0 15px 40px #000a,0 0 35px #c7ff4512}
+.iainos-window-bar{height:22px;display:flex;align-items:center;gap:5px;padding:0 8px;border-bottom:1px solid #34412c;background:#1b2519}
+.iainos-window-bar i{width:5px;height:5px;border-radius:50%;background:#65745b}
+.iainos-window-bar span{margin-left:auto;color:#aab99b;font:700 7px var(--mono);letter-spacing:.14em}
+.iainos-screen{height:calc(100% - 22px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.iainos-screen b{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:31px;font-weight:950;font-style:italic;line-height:1}
+.iainos-screen span{margin-top:5px;color:#f1f5eb;font-size:9px;font-weight:850;letter-spacing:.13em}
+.iainos-screen small{color:#92a287;font:8px var(--mono);letter-spacing:.1em}
+.iainos-tile:hover .iainos-window{border-color:#c7ff45a0;box-shadow:0 15px 40px #000a,0 0 40px #c7ff4520}
