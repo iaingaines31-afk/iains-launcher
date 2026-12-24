@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0f14">
+<title>Vice City — IainHub</title>
+<link rel="stylesheet" href="../launcher.css">
+<style>
+.vc-card{max-width:850px;margin:34px auto;padding:clamp(22px,5vw,42px);border:1px solid #343c49;border-radius:12px;background:linear-gradient(135deg,#1a202b,#10141c)}
+.vc-kicker{color:#c7ff45;font:700 10px ui-monospace,monospace;letter-spacing:.15em}
+.vc-card h2{margin:10px 0 8px;font-size:clamp(32px,6vw,56px);line-height:1;letter-spacing:-.05em}
+.vc-card p{color:#aeb7c5;line-height:1.65}
+.vc-play{display:inline-flex;align-items:center;gap:12px;margin:18px 0 10px;padding:14px 22px;border-radius:7px;background:#c7ff45;color:#11150b;text-decoration:none;font-weight:900;letter-spacing:.08em}
+.vc-play:hover{filter:brightness(1.08)}
+.vc-credit{margin-top:25px;padding-top:18px;border-top:1px solid #343c49;font-size:12px}
+.vc-warning{font-size:11px!important;color:#8994a5!important}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="../../" aria-label="IainHub home"><span class="brand-mark">I</span><span class="brand-name">IAINHUB</span></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="../../">GAMES</a><a href="../../#site-footer">ABOUT</a></nav>
+  <div class="topbar-status"><span class="status-pulse"></span><span>READY TO PLAY</span></div>
+</header>
+<main class="shell setup-main">
+  <a class="back" href="../../">← BACK TO GAME LIBRARY</a>
+  <section class="vc-card">
+    <p class="vc-kicker">IAINHUB · BROWSER GAME</p>
+    <h2>VICE CITY</h2>
+    <p>Tommy Vercetti's story in Vice City, powered by the reVC WebAssembly engine on WASM Arcade.</p>
+    <a class="vc-play" href="https://wasmarcade.com/vice-city" target="_blank" rel="noopener noreferrer">▶ PLAY VICE CITY <span aria-hidden="true">↗</span></a>
+    <p class="vc-warning">The game opens on WASM Arcade's website in a new tab. This IainHub page is a launcher shortcut; it does not copy or host the game's engine or original Rockstar game data.</p>
+    <div class="vc-credit">
+      <strong>Credits</strong>
+      <p>Browser game service: WASM Arcade. Engine: reVC and its open-source contributors. This is an unofficial fan launcher and is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.</p>
+      <p class="vc-warning">Grand Theft Auto, Vice City, related characters, logos, music, and original game assets belong to their respective rights holders. All rights reserved.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
