@@ -1,0 +1,6 @@
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/manifest.json
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/map/map-full.png
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/radar_centre.png
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/gun.png
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/hardware.png
+https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/spray.png
