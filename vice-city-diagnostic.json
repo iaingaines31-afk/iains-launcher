@@ -1,0 +1,882 @@
+{
+  "page": "https://wasmarcade.com/vice-city",
+  "totalResources": 146,
+  "resources": [
+    {
+      "url": "https://wasmarcade.com/assets/app-DE19ldnb.css",
+      "type": "link",
+      "size": 22516,
+      "duration": 71
+    },
+    {
+      "url": "https://wasmarcade.com/assets/index-7Iay9QG7.js",
+      "type": "other",
+      "size": 94863,
+      "duration": 100
+    },
+    {
+      "url": "https://wasmarcade.com/assets/jsx-runtime-BX5dh3L7.js",
+      "type": "other",
+      "size": 870,
+      "duration": 52
+    },
+    {
+      "url": "https://wasmarcade.com/assets/react-DpvdKi1d.js",
+      "type": "other",
+      "size": 2992,
+      "duration": 55
+    },
+    {
+      "url": "https://wasmarcade.com/assets/preload-helper-B1cG6226.js",
+      "type": "other",
+      "size": 21417,
+      "duration": 55
+    },
+    {
+      "url": "https://wasmarcade.com/assets/search-title-DgkDgzg4.js",
+      "type": "other",
+      "size": 2413,
+      "duration": 91
+    },
+    {
+      "url": "https://wasmarcade.com/assets/site-CStqoQlC.js",
+      "type": "other",
+      "size": 525,
+      "duration": 92
+    },
+    {
+      "url": "https://wasmarcade.com/assets/ads-paused-BvRk9kiK.js",
+      "type": "other",
+      "size": 300,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/assets/categories.gen-Dg9PgZwh.js",
+      "type": "other",
+      "size": 485,
+      "duration": 73
+    },
+    {
+      "url": "https://wasmarcade.com/assets/systems.gen-CeYDQR2d.js",
+      "type": "other",
+      "size": 451,
+      "duration": 91
+    },
+    {
+      "url": "https://wasmarcade.com/assets/games-IwGNQjIj.js",
+      "type": "other",
+      "size": 1763,
+      "duration": 66
+    },
+    {
+      "url": "https://wasmarcade.com/assets/categories-DzA99nT1.js",
+      "type": "other",
+      "size": 1184,
+      "duration": 65
+    },
+    {
+      "url": "https://wasmarcade.com/assets/paths-CO6DDzAp.js",
+      "type": "other",
+      "size": 509,
+      "duration": 92
+    },
+    {
+      "url": "https://wasmarcade.com/assets/seo-DU1Fip8s.js",
+      "type": "other",
+      "size": 1873,
+      "duration": 64
+    },
+    {
+      "url": "https://wasmarcade.com/assets/pes-2011.head-Dmhm2gRu.js",
+      "type": "other",
+      "size": 4760,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/assets/systems-g1Mb7wEi.js",
+      "type": "other",
+      "size": 488,
+      "duration": 67
+    },
+    {
+      "url": "https://wasmarcade.com/assets/genre-labels-B_u2-sSt.js",
+      "type": "other",
+      "size": 479,
+      "duration": 70
+    },
+    {
+      "url": "https://wasmarcade.com/assets/vice-city-CUdDFdtz.js",
+      "type": "other",
+      "size": 1354,
+      "duration": 92
+    },
+    {
+      "url": "https://wasmarcade.com/assets/loader-pYAfRRkD.js",
+      "type": "other",
+      "size": 7952,
+      "duration": 93
+    },
+    {
+      "url": "https://wasmarcade.com/assets/PlayNext-Brqx0pUq.js",
+      "type": "other",
+      "size": 3094,
+      "duration": 123
+    },
+    {
+      "url": "https://wasmarcade.com/assets/Play.gen-4nIGEUiU.js",
+      "type": "other",
+      "size": 543,
+      "duration": 138
+    },
+    {
+      "url": "https://wasmarcade.com/assets/Crumbs-0ju7Amkg.js",
+      "type": "other",
+      "size": 695,
+      "duration": 139
+    },
+    {
+      "url": "https://wasmarcade.com/assets/recent-games-D-NnlJ9k.js",
+      "type": "other",
+      "size": 780,
+      "duration": 68
+    },
+    {
+      "url": "https://wasmarcade.com/assets/GamePageBody-Dj6TN30v.js",
+      "type": "other",
+      "size": 17330,
+      "duration": 139
+    },
+    {
+      "url": "https://wasmarcade.com/assets/SectionHead-Bhjh2A58.js",
+      "type": "other",
+      "size": 822,
+      "duration": 160
+    },
+    {
+      "url": "https://wasmarcade.com/assets/FaqAccordion-CS25iaSF.js",
+      "type": "other",
+      "size": 564,
+      "duration": 160
+    },
+    {
+      "url": "https://wasmarcade.com/assets/Img-DzDvloqZ.js",
+      "type": "other",
+      "size": 448,
+      "duration": 160
+    },
+    {
+      "url": "https://wasmarcade.com/assets/Shelf-Bnuo55jG.js",
+      "type": "other",
+      "size": 908,
+      "duration": 161
+    },
+    {
+      "url": "https://wasmarcade.com/assets/GameTile-NJehOAl4.js",
+      "type": "other",
+      "size": 615,
+      "duration": 161
+    },
+    {
+      "url": "https://wasmarcade.com/assets/SignOut.gen-CsZGlhww.js",
+      "type": "other",
+      "size": 671,
+      "duration": 162
+    },
+    {
+      "url": "https://wasmarcade.com/assets/SpeakerHigh.gen-BU8FH8kD.js",
+      "type": "other",
+      "size": 884,
+      "duration": 162
+    },
+    {
+      "url": "https://wasmarcade.com/assets/touch-C1lmHL21.js",
+      "type": "other",
+      "size": 634,
+      "duration": 165
+    },
+    {
+      "url": "https://wasmarcade.com/assets/GameControlBar-HGwVtOMs.js",
+      "type": "other",
+      "size": 933,
+      "duration": 165
+    },
+    {
+      "url": "https://wasmarcade.com/assets/FloppyDisk.gen-D0ITYN_i.js",
+      "type": "other",
+      "size": 611,
+      "duration": 165
+    },
+    {
+      "url": "https://wasmarcade.com/assets/after-paint-mxY7Q_xc.js",
+      "type": "other",
+      "size": 3855,
+      "duration": 166
+    },
+    {
+      "url": "https://wasmarcade.com/assets/revc-support-BNukx9CH.js",
+      "type": "other",
+      "size": 688,
+      "duration": 172
+    },
+    {
+      "url": "https://wasmarcade.com/assets/archivo-latin-subset-Bz4uRTxr.woff2",
+      "type": "link",
+      "size": 30100,
+      "duration": 172
+    },
+    {
+      "url": "https://wasmarcade.com/covers/vice-city-448.webp",
+      "type": "img",
+      "size": 17254,
+      "duration": 173
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "type": "script",
+      "size": 0,
+      "duration": 62
+    },
+    {
+      "url": "https://wasmarcade.com/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "type": "css",
+      "size": 40704,
+      "duration": 66
+    },
+    {
+      "url": "https://wasmarcade.com/cdn-cgi/rum?",
+      "type": "xmlhttprequest",
+      "size": 300,
+      "duration": 18
+    },
+    {
+      "url": "https://wasmarcade.com/icon.webp",
+      "type": "other",
+      "size": 392,
+      "duration": 19
+    },
+    {
+      "url": "https://wasmarcade.com/assets/grid-lamp-BQqthJ6y.js",
+      "type": "script",
+      "size": 999,
+      "duration": 32
+    },
+    {
+      "url": "https://wasmarcade.com/favicon.svg",
+      "type": "other",
+      "size": 595,
+      "duration": 32
+    },
+    {
+      "url": "https://wasmarcade.com/games/loader-ui.js?v=11z5idu",
+      "type": "script",
+      "size": 1203,
+      "duration": 168
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.js?v=11z5idu",
+      "type": "script",
+      "size": 5442,
+      "duration": 173
+    },
+    {
+      "url": "https://wasmarcade.com/cdn-cgi/rum?",
+      "type": "beacon",
+      "size": 300,
+      "duration": 35
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.json?v=11z5idu",
+      "type": "fetch",
+      "size": 411,
+      "duration": 170
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/ui.css",
+      "type": "link",
+      "size": 6404,
+      "duration": 27
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.css",
+      "type": "link",
+      "size": 3752,
+      "duration": 23
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/saves.js",
+      "type": "script",
+      "size": 3567,
+      "duration": 27
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/revc-loader.js",
+      "type": "script",
+      "size": 5162,
+      "duration": 22
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.js",
+      "type": "script",
+      "size": 7109,
+      "duration": 24
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/overlay.js",
+      "type": "script",
+      "size": 17942,
+      "duration": 25
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/nav.js",
+      "type": "script",
+      "size": 1958,
+      "duration": 25
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/map.js",
+      "type": "script",
+      "size": 3082,
+      "duration": 28
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/cheats.js",
+      "type": "script",
+      "size": 1801,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/manifest.json",
+      "type": "fetch",
+      "size": 0,
+      "duration": 68
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/engine.json",
+      "type": "fetch",
+      "size": 347,
+      "duration": 33
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.wasm?v=9e356b0c9877",
+      "type": "fetch",
+      "size": 1217086,
+      "duration": 121
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/map/map-full.png",
+      "type": "img",
+      "size": 0,
+      "duration": 167
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "script",
+      "size": 27350,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -56
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -53
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -55
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -62
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -52
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -64
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -69
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -72
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -74
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -84
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -96
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "other",
+      "size": 27350,
+      "duration": -104
+    },
+    {
+      "url": "https://wasmarcade.com/assets/pixelify-sans-latin-wght-normal-Cbhn5ptY.woff2",
+      "type": "css",
+      "size": 12316,
+      "duration": 20
+    },
+    {
+      "url": "https://wasmarcade.com/covers/gta-v-448.webp",
+      "type": "img",
+      "size": 51628,
+      "duration": 27
+    },
+    {
+      "url": "https://wasmarcade.com/covers/san-andreas-art-448.webp",
+      "type": "img",
+      "size": 26964,
+      "duration": 25
+    },
+    {
+      "url": "https://wasmarcade.com/covers/gta4-art-448.webp",
+      "type": "img",
+      "size": 11790,
+      "duration": 29
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/sunset.jpg",
+      "type": "css",
+      "size": 124735,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-700-normal.woff2",
+      "type": "css",
+      "size": 18108,
+      "duration": 64
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-600-normal.woff2",
+      "type": "css",
+      "size": 18280,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-500-normal.woff2",
+      "type": "css",
+      "size": 18344,
+      "duration": 68
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/logo.svg",
+      "type": "img",
+      "size": 7350,
+      "duration": 77
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.js?v=11z5idu",
+      "type": "fetch",
+      "size": 5442,
+      "duration": 198
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/revc-loader.js",
+      "type": "fetch",
+      "size": 5162,
+      "duration": 37
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/saves.js",
+      "type": "fetch",
+      "size": 3567,
+      "duration": 34
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.js?v=11z5idu",
+      "type": "fetch",
+      "size": 5442,
+      "duration": 206
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/revc-loader.js",
+      "type": "fetch",
+      "size": 5162,
+      "duration": 27
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm",
+      "type": "script",
+      "size": 0,
+      "duration": 0
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.js?v=11z5idu",
+      "type": "fetch",
+      "size": 5442,
+      "duration": 272
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.json?v=11z5idu",
+      "type": "fetch",
+      "size": 411,
+      "duration": 196
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/ui.css",
+      "type": "fetch",
+      "size": 6404,
+      "duration": 44
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.css",
+      "type": "fetch",
+      "size": 3752,
+      "duration": 20
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/saves.js",
+      "type": "fetch",
+      "size": 3567,
+      "duration": 35
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/revc-loader.js",
+      "type": "fetch",
+      "size": 5162,
+      "duration": 171
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.js",
+      "type": "fetch",
+      "size": 7109,
+      "duration": 298
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/overlay.js",
+      "type": "fetch",
+      "size": 17942,
+      "duration": 41
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/nav.js",
+      "type": "fetch",
+      "size": 1958,
+      "duration": 38
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/map.js",
+      "type": "fetch",
+      "size": 3082,
+      "duration": 34
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/cheats.js",
+      "type": "fetch",
+      "size": 1801,
+      "duration": 50
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/manifest.json",
+      "type": "fetch",
+      "size": 0,
+      "duration": 510
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/engine.json",
+      "type": "fetch",
+      "size": 347,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.wasm?v=9e356b0c9877",
+      "type": "fetch",
+      "size": 1217086,
+      "duration": 146
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/map/map-full.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 396
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "fetch",
+      "size": 27350,
+      "duration": 39
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/sunset.jpg",
+      "type": "fetch",
+      "size": 124735,
+      "duration": 81
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-700-normal.woff2",
+      "type": "fetch",
+      "size": 18108,
+      "duration": 24
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-600-normal.woff2",
+      "type": "fetch",
+      "size": 18280,
+      "duration": 57
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-500-normal.woff2",
+      "type": "fetch",
+      "size": 18344,
+      "duration": 24
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/logo.svg",
+      "type": "fetch",
+      "size": 7350,
+      "duration": 35
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/logo.svg",
+      "type": "img",
+      "size": 7350,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/favicon.ico",
+      "type": "other",
+      "size": 738,
+      "duration": 25
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/radar_centre.png",
+      "type": "img",
+      "size": 0,
+      "duration": 133
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/gun.png",
+      "type": "img",
+      "size": 0,
+      "duration": 82
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/hardware.png",
+      "type": "img",
+      "size": 0,
+      "duration": 69
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/spray.png",
+      "type": "img",
+      "size": 0,
+      "duration": 66
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.js?v=11z5idu",
+      "type": "fetch",
+      "size": 5442,
+      "duration": 176
+    },
+    {
+      "url": "https://wasmarcade.com/games/vice-city/revc.json?v=11z5idu",
+      "type": "fetch",
+      "size": 411,
+      "duration": 184
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/ui.css",
+      "type": "fetch",
+      "size": 6404,
+      "duration": 35
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.css",
+      "type": "fetch",
+      "size": 3752,
+      "duration": 22
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/saves.js",
+      "type": "fetch",
+      "size": 3567,
+      "duration": 20
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/revc-loader.js",
+      "type": "fetch",
+      "size": 5162,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/touch.js",
+      "type": "fetch",
+      "size": 7109,
+      "duration": 26
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/overlay.js",
+      "type": "fetch",
+      "size": 17942,
+      "duration": 22
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/nav.js",
+      "type": "fetch",
+      "size": 1958,
+      "duration": 20
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/map.js",
+      "type": "fetch",
+      "size": 3082,
+      "duration": 23
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/cheats.js",
+      "type": "fetch",
+      "size": 1801,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/manifest.json",
+      "type": "fetch",
+      "size": 0,
+      "duration": 56
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/engine.json",
+      "type": "fetch",
+      "size": 347,
+      "duration": 22
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.wasm?v=9e356b0c9877",
+      "type": "fetch",
+      "size": 1217086,
+      "duration": 104
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/map/map-full.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 48
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/reVC.js?v=9e356b0c9877",
+      "type": "fetch",
+      "size": 27350,
+      "duration": 26
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/sunset.jpg",
+      "type": "fetch",
+      "size": 124735,
+      "duration": 26
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-700-normal.woff2",
+      "type": "fetch",
+      "size": 18108,
+      "duration": 21
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-600-normal.woff2",
+      "type": "fetch",
+      "size": 18280,
+      "duration": 20
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/fonts/saira-condensed-latin-500-normal.woff2",
+      "type": "fetch",
+      "size": 18344,
+      "duration": 22
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/logo.svg",
+      "type": "fetch",
+      "size": 7350,
+      "duration": 24
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/radar_centre.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 177
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/gun.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 299
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/hardware.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 218
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/spray.png",
+      "type": "fetch",
+      "size": 0,
+      "duration": 185
+    },
+    {
+      "url": "https://wasmarcade.com/revc/b38beae0dc63/ui/art/logo.svg",
+      "type": "img",
+      "size": 7350,
+      "duration": 47
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/radar_centre.png",
+      "type": "img",
+      "size": 0,
+      "duration": 108
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/gun.png",
+      "type": "img",
+      "size": 0,
+      "duration": 95
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/hardware.png",
+      "type": "img",
+      "size": 0,
+      "duration": 78
+    },
+    {
+      "url": "https://wasmarcade.com/vc-data/d00ecf423d3d/ui/radar/spray.png",
+      "type": "img",
+      "size": 0,
+      "duration": 79
+    }
+  ]
+}
